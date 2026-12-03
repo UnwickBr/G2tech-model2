@@ -171,18 +171,30 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
 .res .big small{font-size:.32em;letter-spacing:-.01em;font-stretch:100%;margin-left:8px;opacity:.85}
 .res p{font-size:15px;color:#DCE6FF;margin:12px 0 20px;line-height:1.55}
 
-/* STEPS: stacking */
-.stack{display:grid;gap:0}
-.scard{position:sticky;top:110px;min-height:340px;margin-bottom:24px;border-radius:30px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;border:1px solid var(--line);transform-origin:50% 0;box-shadow:0 -20px 50px -30px rgba(0,0,0,.8)}
-.scard:nth-child(1){background:#0A1430}
-.scard:nth-child(2){background:#0E1A3E;top:130px}
-.scard:nth-child(3){background:#12224E;top:150px}
-.scard:nth-child(4){background:var(--cobalt);top:170px;border-color:transparent}
-.scard .n{align-self:start;font-size:clamp(100px,13vw,190px);font-weight:200;font-stretch:62%;letter-spacing:-.05em;line-height:.8;color:rgba(255,255,255,.16)}
-.scard:nth-child(4) .n{color:rgba(255,255,255,.35)}
-.scard h4{font-size:clamp(32px,3.8vw,54px);font-weight:500;font-stretch:84%;letter-spacing:-.045em;line-height:1;margin-bottom:14px}
-.scard p{font-size:17px;line-height:1.6;color:#B7C2DA;max-width:34ch}
-.scard:nth-child(4) p{color:#E1E9FF}
+/* STEPS: sticky counter */
+.steps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px)}
+.counter{position:sticky;top:120px;align-self:start;height:min(520px,70vh);border-radius:32px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.counter::before{content:"";position:absolute;right:-30%;bottom:-40%;width:90%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(43,99,242,.6),transparent);transition:transform .8s var(--ease)}
+.counter[data-i="1"]::before{transform:translate(-10%,-12%)}
+.counter[data-i="2"]::before{transform:translate(-22%,-26%)}
+.counter[data-i="3"]::before{transform:translate(-34%,-40%)}
+.counter .label{font-size:15px;color:#C9D2E6;display:flex;justify-content:space-between}
+.odo{height:clamp(170px,19vw,260px);overflow:hidden;line-height:1}
+.odo-col{display:flex;flex-direction:column;transition:transform .9s var(--ease)}
+.odo-col span{height:clamp(170px,19vw,260px);font-size:clamp(190px,22vw,300px);font-weight:200;font-stretch:62%;letter-spacing:-.05em;line-height:.86}
+.counter .name{font-size:clamp(28px,3vw,40px);font-weight:500;font-stretch:84%;letter-spacing:-.04em}
+.track4{display:flex;gap:6px}
+.track4 i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.track4 i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.track4 i.on::after{transform:scaleX(1)}
+.slist{display:flex;flex-direction:column}
+.sitem{min-height:min(52vh,460px);display:flex;flex-direction:column;justify-content:center;padding:30px 0 30px 34px;border-left:1px solid var(--line);position:relative;opacity:.28;transition:opacity .6s var(--ease)}
+.sitem::before{content:"";position:absolute;left:-1px;top:30%;bottom:30%;width:2px;background:var(--cobalt);transform:scaleY(0);transition:transform .6s var(--ease)}
+.sitem.on{opacity:1}
+.sitem.on::before{transform:scaleY(1)}
+.sitem small{font-size:15px;color:var(--sky);margin-bottom:12px}
+.sitem h4{font-size:clamp(34px,4vw,58px);font-weight:500;font-stretch:84%;letter-spacing:-.045em;line-height:1;margin-bottom:16px}
+.sitem p{font-size:18px;line-height:1.6;color:#B7C2DA;max-width:32ch}
 
 /* FAQ */
 .faq{max-width:880px;margin:0 auto}
@@ -243,8 +255,10 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
   .demo{grid-template-columns:1fr}
   .cgrid{grid-template-columns:1fr}
   .cc{min-height:0}
-  .scard{grid-template-columns:1fr;min-height:0;top:84px!important;gap:18px}
-  .scard .n{font-size:90px}
+  .steps{grid-template-columns:1fr}
+  .counter{display:none}
+  .sitem{min-height:0;opacity:1;padding:26px 0 26px 22px}
+  .sitem::before{transform:scaleY(1);top:26px;bottom:auto;height:40px}
   .sec{padding-bottom:110px}
   .ftop{flex-direction:column}
   .fcols{gap:40px;flex-wrap:wrap}
@@ -372,11 +386,18 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
 
 <section class="sec" id="como">
   <div class="head"><h2 class="h">Da conversa ao resultado em quatro passos</h2><p>Um processo simples, com entregas que você acompanha desde o início.</p></div>
-  <div class="stack">
-    <div class="scard"><span class="n">1</span><div><h4>Diagnóstico</h4><p>Entendemos sua rotina e achamos onde a IA economiza mais tempo.</p></div></div>
-    <div class="scard"><span class="n">2</span><div><h4>Protótipo</h4><p>Você vê uma versão funcionando antes de decidir seguir.</p></div></div>
-    <div class="scard"><span class="n">3</span><div><h4>Implantação</h4><p>Conectamos a solução às suas ferramentas e treinamos o time.</p></div></div>
-    <div class="scard"><span class="n">4</span><div><h4>Evolução</h4><p>Medimos os resultados e ajustamos o que for preciso.</p></div></div>
+  <div class="steps">
+    <div class="counter glass" id="counter" data-i="0" aria-hidden="true">
+      <div class="label"><span>Passo</span><span>de 4</span></div>
+      <div><div class="odo"><div class="odo-col" id="odo"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><div class="name" id="stepName">Diagnóstico</div></div>
+      <div class="track4" id="track4"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="slist">
+      <div class="sitem on" data-name="Diagnóstico"><small>Passo 1</small><h4>Diagnóstico</h4><p>Entendemos sua rotina e achamos onde a IA economiza mais tempo.</p></div>
+      <div class="sitem" data-name="Protótipo"><small>Passo 2</small><h4>Protótipo</h4><p>Você vê uma versão funcionando antes de decidir seguir.</p></div>
+      <div class="sitem" data-name="Implantação"><small>Passo 3</small><h4>Implantação</h4><p>Conectamos a solução às suas ferramentas e treinamos o time.</p></div>
+      <div class="sitem" data-name="Evolução"><small>Passo 4</small><h4>Evolução</h4><p>Medimos os resultados e ajustamos o que for preciso.</p></div>
+    </div>
   </div>
 </section>
 
@@ -476,9 +497,13 @@ if(hasG&&!reduce){
     addEventListener('pointermove',e=>qx((e.clientX/innerWidth-.5)*24));
   });
   gsap.to('#chip',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.media',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.utils.toArray('.scard').forEach((c,i,arr)=>{if(i===arr.length-1)return;
-    gsap.to(c,{scale:.93,filter:'brightness(.5)',ease:'none',scrollTrigger:{trigger:arr[i+1],start:'top bottom-=120',end:'top 160px',scrub:true}})});
 }
+
+/* passos */
+{const items=[...document.querySelectorAll('.sitem')],odo=document.getElementById('odo'),cnt=document.getElementById('counter'),nm=document.getElementById('stepName'),bars=[...document.querySelectorAll('#track4 i')];
+let cur=-1;function setStep(i){if(i===cur)return;cur=i;items.forEach((el,k)=>el.classList.toggle('on',k===i));odo.style.transform='translateY('+(-25*i)+'%)';cnt.dataset.i=i;nm.textContent=items[i].dataset.name;bars.forEach((b,k)=>b.classList.toggle('on',k<=i))}
+function upd(){const mid=innerHeight*.5;let best=0,bd=1e9;items.forEach((el,k)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=k}});setStep(best)}
+addEventListener('scroll',upd,{passive:true});upd();}
 
 /* counters */
 const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,end=+el.dataset.count,t0=performance.now();(function tick(n){const p=Math.min(1,(n-t0)/1200);el.textContent=String(Math.round(end*(1-Math.pow(1-p,3)))).padStart(2,'0');if(p<1)requestAnimationFrame(tick)})(t0);co.unobserve(el)}),{threshold:.6});
