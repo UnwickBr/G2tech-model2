@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G2 Tech | Inteligência artificial aplicada ao seu negócio</title>
+<meta name="description" content="A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais: automações, agentes e análises que economizam tempo de verdade.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0B1226;color:#fff}
+:root{
+  --bg:#03060F; --frame:#0B1226; --card:#070D1E; --white:#F4F7FD;
+  --g1:#8C9AB8; --g2:#56648A; --g3:#1C2849; --line:rgba(244,247,253,.10);
+  --cobalt:#2B63F2; --sky:#5B8CFF; --mint:#2FCB9B;
+  --ease:cubic-bezier(.22,1,.36,1); --pad:clamp(20px,2.6vw,38px);
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{line-height:1.5;font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.frame{background:var(--bg);max-width:1440px;margin:20px auto;border-radius:14px;overflow:hidden;position:relative}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 26px;border-radius:3px;font-size:14px;font-weight:500;letter-spacing:-.01em;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-w{background:var(--white);color:#03060F}
+.btn-w:hover{background:#fff}
+.btn-c{background:var(--cobalt);color:#fff}
+.btn-c:hover{background:#3F74FF}
+.btn-o{border:1px solid var(--line);color:var(--white)}
+.btn-o:hover{border-color:rgba(244,247,253,.4)}
+.btn-play{display:inline-flex;align-items:center;gap:12px;font-size:14px}
+.btn-play i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(244,247,253,.35);display:grid;place-items:center;transition:background .3s,color .3s}
+.btn-play:hover i{background:var(--white);color:#03060F}
+
+/* NAV */
+.nav{position:absolute;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:24px var(--pad)}
+.logo{display:inline-flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.04em;font-stretch:112%}
+.logo img{width:34px;height:34px;border-radius:9px}
+.nav-links{display:flex;gap:34px}
+.nav-links a{font-size:13.5px;color:var(--g1);position:relative;padding-bottom:5px;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--sky);transition:width .4s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav .btn{height:40px;padding:0 20px;font-size:13px}
+
+/* HERO */
+.hero{position:relative;height:clamp(760px,62vw,880px);overflow:hidden}
+.hero-title{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;pointer-events:none;line-height:.86}
+.t-front{top:clamp(130px,11vw,160px);z-index:20;font-size:clamp(46px,7.6vw,112px);font-weight:500;font-stretch:88%;letter-spacing:-.05em;color:var(--white);text-shadow:0 0 50px rgba(3,6,15,.75)}
+.t-front .dash{font-weight:200;color:var(--sky);font-stretch:100%}
+.t-back{top:clamp(430px,33vw,475px);z-index:2;font-size:clamp(50px,9.4vw,138px);font-weight:300;font-stretch:72%;letter-spacing:-.045em;color:#2C3E70}
+.t-back em{font-style:italic}
+.robot{mix-blend-mode:lighten;position:absolute;top:58px;left:50%;width:clamp(380px,35vw,500px);transform:translateX(-50%);z-index:10;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 62%,transparent 92%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 62%,transparent 92%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect;will-change:transform}
+.h-meta{position:absolute;top:clamp(300px,24vw,340px);left:var(--pad);z-index:20;max-width:250px}
+.h-meta .mono{color:var(--sky);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.h-meta .mono::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(47,203,155,.15)}
+.h-meta p{font-size:14px;line-height:1.65;color:var(--g1)}
+.h-left{position:absolute;bottom:clamp(110px,10vw,150px);left:var(--pad);z-index:20}
+.tags{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:100px;padding:8px 18px;font-size:12.5px;color:#CBD4E8}
+.acts{display:flex;align-items:center;gap:26px}
+.h-head{mix-blend-mode:lighten;position:absolute;top:clamp(280px,22vw,320px);right:clamp(40px,6vw,90px);z-index:12;width:112px;opacity:.95;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 45%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 45%,#000 45%,transparent 72%)}
+.h-stats{position:absolute;bottom:clamp(110px,10vw,150px);right:var(--pad);z-index:20;display:flex}
+.stat{border:1px solid var(--line);padding:18px 24px 16px;min-width:128px;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(3,6,15,.5);backdrop-filter:blur(6px)}
+.stat+.stat{border-left:0}
+.stat b{font-size:32px;font-weight:400;letter-spacing:-.04em;font-stretch:90%}
+.stat span{font-size:11px;color:var(--g1);line-height:1.45}
+
+/* SERVICES ROW */
+.svcrow{padding:10px var(--pad) 90px;text-align:center}
+.svcrow .mono{color:var(--g2);margin-bottom:26px}
+.svcrow ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:16px 48px}
+.svcrow li{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;letter-spacing:-.025em;color:#C9D2E6}
+.svcrow svg{width:17px;height:17px;color:var(--sky)}
+
+/* STATEMENT */
+.statement{padding:60px var(--pad) 140px;text-align:center}
+.statement h2{font-size:clamp(26px,3.3vw,46px);font-weight:500;letter-spacing:-.035em;line-height:1.18;max-width:960px;margin:0 auto}
+.reveal .w{color:#1F2B4B;transition:color .5s var(--ease)}
+.reveal .w.on{color:var(--white)}
+.reveal .w.hl.on{color:var(--sky)}
+
+/* SPLIT (chip) */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:end;padding:0 0 150px var(--pad)}
+.split h2{font-size:clamp(30px,3.6vw,50px);font-weight:500;letter-spacing:-.04em;line-height:1.06;margin-bottom:24px;max-width:13ch}
+.split p{font-size:16px;line-height:1.75;color:var(--g1);max-width:40ch;margin-bottom:34px}
+.media{position:relative;height:clamp(420px,36vw,520px);border-radius:8px 0 0 8px;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.media:hover img{transform:scale(1.05)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,15,.75) 0%,rgba(3,6,15,0) 55%)}
+.term{position:absolute;left:28px;bottom:28px;z-index:2;width:min(360px,calc(100% - 56px));background:rgba(5,10,24,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:6px;padding:18px}
+.term .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--g1)}
+.term .top img{width:20px;height:20px;border-radius:5px}
+.prompt{font-size:14px;line-height:1.5;min-height:42px;color:#E3E9F6}
+.caret{display:inline-block;width:2px;height:1em;background:var(--sky);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ssteps{list-style:none;margin-top:12px;display:grid;gap:6px}
+.ssteps li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--g1);opacity:.35;transition:opacity .4s,color .4s}
+.ssteps li.on{opacity:1}
+.ssteps li.done{color:#E3E9F6}
+.ssteps i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--g3);flex:none;display:grid;place-items:center;transition:.3s}
+.ssteps i svg{width:9px;height:9px;opacity:0}
+.ssteps li.done i{background:var(--mint);border-color:var(--mint)}
+.ssteps li.done i svg{opacity:1}
+.term small{display:block;margin-top:12px;font-size:11px;color:var(--g2)}
+
+/* FEATURES */
+.sec{padding:0 var(--pad) 150px}
+.head{margin-bottom:56px}
+.head.center{text-align:center}
+.eyebrow{display:block;color:var(--g2);margin-bottom:18px}
+.head h3{font-size:clamp(30px,3.6vw,50px);font-weight:500;letter-spacing:-.04em;line-height:1.06}
+.head p{color:var(--g1);font-size:16px;line-height:1.65;margin-top:16px;max-width:44ch}
+.head.center p{margin-inline:auto}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.fcard{padding:30px 22px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .4s var(--ease);position:relative}
+.fcard:first-child{border-left:1px solid var(--line)}
+.fcard::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--cobalt);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.fcard:hover{background:#060C1C}
+.fcard:hover::before{transform:scaleX(1)}
+.fnum{color:var(--g2);margin-bottom:64px}
+.fcard h4{font-size:18px;font-weight:600;letter-spacing:-.025em;margin-bottom:12px}
+.fcard p{font-size:14px;line-height:1.7;color:var(--g1)}
+
+/* DEMO */
+.demo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{padding:9px 16px;border-radius:100px;border:1px solid var(--line);font-size:13.5px;color:#CBD4E8;transition:border-color .25s,color .25s}
+.chip:hover{border-color:var(--sky);color:#fff}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.chat .hd{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.chat .hd img{width:24px;height:24px;border-radius:6px}
+.chat .hd i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.chat .hd small{margin-left:auto}
+.log{height:340px;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#1C2849 transparent}
+.m{max-width:84%;padding:11px 15px;border-radius:12px;font-size:14.5px;line-height:1.5}
+.m.bot{background:#0E1730;color:#DCE3F2;align-self:flex-start;border-bottom-left-radius:3px}
+.m.me{background:var(--cobalt);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.m.typing span{display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:var(--g1);animation:bounce 1s infinite}
+.m.typing span:nth-child(2){animation-delay:.15s}.m.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{40%{transform:translateY(-5px)}}
+.m .btn{height:36px;margin-top:10px;font-size:13px;padding:0 16px;width:fit-content;display:flex}
+.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.send input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:3px;border:1px solid var(--line);background:rgba(244,247,253,.03);color:#fff;font:inherit;font-size:14.5px}
+.send input::placeholder{color:var(--g2)}
+.send input:focus{outline:none;border-color:var(--sky)}
+
+/* CALC (pricing style) */
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:14px}
+.ccard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:240px;transition:border-color .4s,transform .5s var(--ease)}
+.ccard:hover{border-color:rgba(244,247,253,.22)}
+.ccard label{font-size:14px;color:var(--g1);line-height:1.45}
+.ccard output{display:block;font-size:54px;font-weight:400;letter-spacing:-.05em;font-stretch:85%;line-height:1;margin:18px 0}
+.ccard input{width:100%;accent-color:var(--cobalt);height:22px}
+.ccard.res{background:linear-gradient(180deg,#0B1636 0%,#060C1E 100%);border-color:rgba(43,99,242,.45)}
+.badge{position:absolute;top:-10px;left:24px;background:var(--cobalt);color:#fff;padding:5px 12px;border-radius:100px;font-size:10px}
+.res .big{font-size:clamp(64px,7vw,104px);font-weight:300;letter-spacing:-.06em;font-stretch:80%;line-height:.9}
+.res .big small{font-size:.4em;color:var(--sky);margin-left:6px;letter-spacing:0}
+.res p{font-size:14px;color:var(--g1);margin:12px 0 22px;line-height:1.6}
+
+/* STEPS */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.tstep{padding:26px 0 0;border-top:1px solid var(--line);position:relative}
+.tstep::before{content:"";position:absolute;top:-1px;left:0;width:36px;height:2px;background:var(--cobalt)}
+.tstep .mono{color:var(--sky);display:block;margin-bottom:46px}
+.tstep h4{font-size:24px;font-weight:500;letter-spacing:-.035em;margin-bottom:10px}
+.tstep p{font-size:14.5px;line-height:1.7;color:var(--g1);max-width:30ch}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr 24px;align-items:center;padding:24px 0;font-size:clamp(17px,1.7vw,21px);font-weight:500;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary .mono{color:var(--g2)}
+summary svg{width:18px;height:18px;color:var(--sky);transition:transform .35s var(--ease)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 40px 26px 52px;color:var(--g1);font-size:15.5px;line-height:1.7}
+
+/* CTA */
+.cta{position:relative;padding:120px var(--pad) 130px;text-align:center;border-top:1px solid var(--line);overflow:hidden}
+.cta::before{content:"";position:absolute;left:50%;bottom:-1px;width:min(900px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--cobalt),transparent)}
+.cta::after{content:"";position:absolute;left:50%;bottom:-260px;width:820px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(43,99,242,.22),transparent);pointer-events:none}
+.cta img{width:84px;height:84px;border-radius:20px;margin:0 auto 34px;box-shadow:0 0 0 1px var(--line)}
+.cta h2{font-size:clamp(34px,4.6vw,66px);font-weight:500;letter-spacing:-.045em;line-height:1.02;max-width:16ch;margin:0 auto 20px;font-stretch:92%}
+.cta p{color:var(--g1);font-size:16px;max-width:46ch;margin:0 auto 36px;line-height:1.65}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+
+/* FOOTER */
+.footer{padding:56px var(--pad) 30px;border-top:1px solid var(--line)}
+.ftop{display:flex;justify-content:space-between;gap:40px;padding-bottom:48px}
+.fcols{display:flex;gap:72px}
+.fcols h5{font-size:11px;font-weight:500;color:var(--g2);margin-bottom:16px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.fcols a{display:block;font-size:14px;color:var(--g1);margin-bottom:10px;transition:color .3s}
+.fcols a:hover{color:#fff}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--g2)}
+
+[data-anim]{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-anim].in{opacity:1;transform:none}
+.enter{animation:enter 1.1s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}}
+
+@media (max-width:1100px){
+  .nav-links{display:none}
+  .grid5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fcard:nth-child(4){border-left:1px solid var(--line)}
+  .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ccard.res{grid-column:1/-1}
+  .h-head{display:none}
+}
+@media (max-width:820px){
+  .frame{margin:0;border-radius:0}
+  .hero{height:auto;padding:96px var(--pad) 56px;display:flex;flex-direction:column}
+  .hero-title,.robot,.h-meta,.h-left,.h-stats{position:relative;top:auto;left:auto;right:auto;bottom:auto}
+  .t-front{order:1;white-space:normal;text-align:left;font-size:clamp(44px,13vw,72px);line-height:.92}
+  .robot{order:2;transform:none;width:84%;margin:-6px auto -90px;align-self:center}
+  .t-back{order:3;white-space:normal;text-align:left;font-size:clamp(44px,14vw,80px);color:#2A3B6B;line-height:.95}
+  .h-meta{order:4;margin-top:24px;max-width:none}
+  .h-left{order:5;margin-top:28px}
+  .h-stats{order:6;margin-top:32px}
+  .stat{flex:1;min-width:0}
+  .split{grid-template-columns:1fr;padding:0 0 110px}
+  .split>div:first-child{padding:0 var(--pad)}
+  .media{border-radius:0}
+  .grid5{grid-template-columns:1fr}
+  .fcard{border-left:1px solid var(--line)}
+  .fnum{margin-bottom:28px}
+  .demo{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
+  .ccard{min-height:0}
+  .tl{grid-template-columns:1fr 1fr;row-gap:40px}
+  .ftop{flex-direction:column}
+  .fcols{gap:40px;flex-wrap:wrap}
+  .sec{padding-bottom:110px}
+  details p{padding-left:0;padding-right:0}
+  summary{grid-template-columns:38px 1fr 22px}
+}
+@media (max-width:480px){
+  .nav .btn{display:none}
+  .tl{grid-template-columns:1fr}
+  .acts{gap:20px;flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-anim]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="frame">
+
+<header class="nav">
+  <a href="#topo" class="logo"><img src="assets/logo.jpg" alt="Logo da G2 Tech">G2 Tech</a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#servicos">Serviços</a><a href="#demo">Teste o assistente</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn-w" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Ver no Instagram</a>
+</header>
+
+<main id="topo">
+<section class="hero" aria-label="Início">
+  <h1 class="hero-title t-front enter"><span class="dash">–</span> IA que resolve o trabalho, <span class="dash">–</span></h1>
+  <img class="robot" id="robot" src="assets/robot-hero.jpg" alt="" aria-hidden="true">
+  <p class="hero-title t-back enter" style="animation-delay:.15s" aria-hidden="true">não só <em>impressiona.</em></p>
+
+  <div class="h-meta enter" style="animation-delay:.3s">
+    <span class="mono">Assistente G2</span>
+    <p>A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais: automações, agentes e análises que economizam tempo de verdade.</p>
+  </div>
+
+  <img class="h-head" src="assets/robot-head.jpg" alt="" aria-hidden="true">
+
+  <div class="h-left enter" style="animation-delay:.4s">
+    <div class="tags"><span class="tag">Automação de processos</span><span class="tag">Agentes de IA</span><span class="tag">Análise de dados</span></div>
+    <div class="acts">
+      <a class="btn btn-w" href="#contato">Quero conversar</a>
+      <a class="btn-play" href="#servicos">Ver o que fazemos <i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></i></a>
+    </div>
+  </div>
+
+  <div class="h-stats enter" style="animation-delay:.5s">
+    <div class="stat"><b class="count" data-count="5">0</b><span>Soluções para<br>sua operação</span></div>
+    <div class="stat"><b class="count" data-count="4">0</b><span>Passos da conversa<br>ao resultado</span></div>
+  </div>
+</section>
+
+<section class="svcrow" data-anim>
+  <p class="mono">O que fazemos:</p>
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/></svg>Automação de processos</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 11v2M15 11v2"/></svg>Agentes de IA</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análise de dados</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Conteúdo com IA</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Treinamento</li>
+  </ul>
+</section>
+
+<section class="statement">
+  <h2 class="reveal">A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais: automações, agentes e análises que economizam tempo de verdade.</h2>
+</section>
+
+<section class="split" id="servicos">
+  <div data-anim>
+    <span class="mono eyebrow">/ Serviços</span>
+    <h2>Soluções para cada etapa da sua operação</h2>
+    <p>Começamos pelo problema do seu negócio e escolhemos a ferramenta depois.</p>
+    <a href="#contato" class="btn btn-c">Quero conversar</a>
+  </div>
+  <div class="media" data-anim>
+    <img src="assets/chip.jpg" alt="Processador iluminado em azul sobre uma placa de circuito">
+    <div class="term" aria-label="Exemplo de automação com IA">
+      <div class="top"><span class="mono" style="font-size:10px">Assistente G2</span><img src="assets/logo.jpg" alt=""></div>
+      <div class="prompt"><span id="typed"></span><span class="caret"></span></div>
+      <ul class="ssteps" id="ssteps">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#03060F" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></i>Lendo as conversas do dia</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#03060F" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></i>Separando as oportunidades</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#03060F" stroke-width="4"><path d="M5 12l5 5L20 7"/></svg></i>Enviando o resumo para o time</li>
+      </ul>
+      <small>Exemplo ilustrativo de um fluxo automatizado.</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="head" data-anim><span class="mono eyebrow">/ O que fazemos</span><h3>Automações, agentes e análises que economizam tempo de verdade</h3></div>
+  <div class="grid5">
+    <article class="fcard" data-anim><div class="mono fnum">01</div><h4>Automação de processos</h4><p>Tarefas repetitivas viram fluxos que rodam sozinhos, entre as ferramentas que você já usa.</p></article>
+    <article class="fcard" data-anim><div class="mono fnum">02</div><h4>Agentes de IA</h4><p>Assistentes que atendem, qualificam e respondem com o contexto da sua empresa, a qualquer hora.</p></article>
+    <article class="fcard" data-anim><div class="mono fnum">03</div><h4>Análise de dados</h4><p>Planilhas, ligações e relatórios transformados em decisões claras.</p></article>
+    <article class="fcard" data-anim><div class="mono fnum">04</div><h4>Conteúdo com IA</h4><p>Textos, imagens e vídeos produzidos mais rápido, com a voz da sua marca.</p></article>
+    <article class="fcard" data-anim><div class="mono fnum">05</div><h4>Treinamento</h4><p>Sua equipe aprende a usar IA no trabalho, com exemplos do seu dia a dia.</p></article>
+  </div>
+</section>
+
+<section class="sec demo" id="demo">
+  <div data-anim>
+    <span class="mono eyebrow">/ Teste o assistente</span>
+    <div class="head" style="margin:0"><h3>Converse com um assistente de IA</h3><p>Veja como um atendimento automatizado responde. Escolha uma pergunta ou escreva a sua.</p></div>
+    <div class="chips" id="chips"><button class="chip" type="button">O que vocês fazem?</button><button class="chip" type="button">Como começar?</button><button class="chip" type="button">Quanto custa?</button><button class="chip" type="button">Qual o prazo?</button><button class="chip" type="button">Integra com WhatsApp?</button><button class="chip" type="button">Falar com a equipe</button></div>
+  </div>
+  <div class="chat" data-anim>
+    <div class="hd"><img src="assets/logo.jpg" alt="">Assistente G2<i></i><small class="mono" style="color:var(--g2);font-size:10px">Simulação</small></div>
+    <div class="log" id="log" role="log" aria-live="polite"></div>
+    <div class="send"><input id="msg" type="text" placeholder="Escreva sua pergunta" aria-label="Sua mensagem" autocomplete="off" enterkeyhint="send"><button class="btn btn-c" id="sendb" type="button">Enviar</button></div>
+  </div>
+</section>
+
+<section class="sec" id="calculadora">
+  <div class="head center" data-anim><span class="mono eyebrow">/ Calculadora</span><h3>Quanto tempo você poderia ganhar?</h3><p>Mexa nos controles para ter uma estimativa. É um cálculo simples, não uma promessa.</p></div>
+  <div class="cgrid">
+    <div class="ccard" data-anim><label for="c1">Pessoas na equipe</label><output id="o1">5</output><input id="c1" type="range" min="1" max="50" value="5"></div>
+    <div class="ccard" data-anim><label for="c2">Horas por semana em tarefas repetitivas, por pessoa</label><output id="o2">6</output><input id="c2" type="range" min="1" max="20" value="6"></div>
+    <div class="ccard" data-anim><label for="c3">Parte que pode ser automatizada</label><output id="o3">40%</output><input id="c3" type="range" min="10" max="80" step="5" value="40"></div>
+    <div class="ccard res" data-anim aria-live="polite"><span class="badge mono">Estimativa</span><div class="big"><span id="hrs">0</span><small>h / mês</small></div><p id="days"></p><a class="btn btn-w" href="#contato">Quero uma análise do meu caso</a></div>
+  </div>
+</section>
+
+<section class="sec" id="como">
+  <div class="head" data-anim><span class="mono eyebrow">/ Como funciona</span><h3>Da conversa ao resultado<br>em quatro passos</h3><p>Um processo simples, com entregas que você acompanha desde o início.</p></div>
+  <div class="tl">
+    <div class="tstep" data-anim><span class="mono">Passo 01</span><h4>Diagnóstico</h4><p>Entendemos sua rotina e achamos onde a IA economiza mais tempo.</p></div>
+    <div class="tstep" data-anim><span class="mono">Passo 02</span><h4>Protótipo</h4><p>Você vê uma versão funcionando antes de decidir seguir.</p></div>
+    <div class="tstep" data-anim><span class="mono">Passo 03</span><h4>Implantação</h4><p>Conectamos a solução às suas ferramentas e treinamos o time.</p></div>
+    <div class="tstep" data-anim><span class="mono">Passo 04</span><h4>Evolução</h4><p>Medimos os resultados e ajustamos o que for preciso.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="head center" data-anim><span class="mono eyebrow">/ Dúvidas</span><h3>Dúvidas frequentes</h3></div>
+  <div class="faq" data-anim>
+    <details><summary><span class="mono">01</span>Preciso entender de tecnologia?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M4 12h16"/></svg></summary><p>Não. Explicamos tudo em linguagem simples e cuidamos da parte técnica.</p></details>
+    <details><summary><span class="mono">02</span>Quanto tempo leva para ter algo funcionando?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M4 12h16"/></svg></summary><p>Depende do projeto. No diagnóstico definimos um primeiro protótipo pequeno para você ver resultado cedo.</p></details>
+    <details><summary><span class="mono">03</span>Funciona com as ferramentas que já uso?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M4 12h16"/></svg></summary><p>Na maioria dos casos sim. Avaliamos as ferramentas da sua rotina antes de propor a solução.</p></details>
+    <details><summary><span class="mono">04</span>Meus dados ficam seguros?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M4 12h16"/></svg></summary><p>Tratamos os dados da sua empresa com cuidado e combinamos com você o que pode ou não ser usado.</p></details>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <img src="assets/logo.jpg" alt="Logo da G2 Tech" data-anim>
+  <h2 data-anim>Vamos descobrir o que a IA pode fazer pelo seu negócio?</h2>
+  <p data-anim>Acompanhe dicas e novidades no Instagram ou mande uma mensagem direta contando o que você precisa.</p>
+  <div class="row" data-anim><a class="btn btn-w" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Chamar no Instagram</a><a class="btn btn-o" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">@g2tech.ia</a></div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="ftop" data-anim>
+    <a href="#topo" class="logo"><img src="assets/logo.jpg" alt="">G2 Tech</a>
+    <div class="fcols">
+      <div><h5>Navegação</h5><a href="#servicos">Serviços</a><a href="#demo">Teste o assistente</a><a href="#como">Como funciona</a></div>
+      <div><h5>Ajuda</h5><a href="#faq">Dúvidas</a><a href="#calculadora">Calculadora</a><a href="#contato">Contato</a></div>
+      <div><h5>Social</h5><a href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">@g2tech.ia</a></div>
+    </div>
+  </div>
+  <div class="fbot"><span>© 2026 G2 Tech. Todos os direitos reservados.</span><span>Inteligência artificial aplicada ao seu negócio</span></div>
+</footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal palavra a palavra */
+  var hl=['automações,','agentes','análises'];
+  document.querySelectorAll('.reveal').forEach(function(el){
+    el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){return '<span class="w'+(hl.indexOf(w)>-1?' hl':'')+'">'+w+'</span>'}).join(' ');
+  });
+  var rts=[].slice.call(document.querySelectorAll('.reveal'));
+  function updReveal(){var vh=innerHeight;rts.forEach(function(el){var r=el.getBoundingClientRect(),s=vh*.85,e=vh*.32,p=Math.min(1,Math.max(0,(s-r.top)/(s-e))),ws=el.querySelectorAll('.w'),n=Math.round(p*ws.length);ws.forEach(function(w,i){w.classList.toggle('on',reduced||i<n)})})}
+
+  /* parallax do robô */
+  var robot=document.getElementById('robot'),tx=0,ty=0,cx=0,cy=0,sy=0,desk=matchMedia('(min-width:821px)');
+  if(!reduced){
+    addEventListener('mousemove',function(e){tx=(e.clientX/innerWidth-.5)*18;ty=(e.clientY/innerHeight-.5)*12});
+    (function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;if(desk.matches)robot.style.transform='translateX(calc(-50% + '+cx+'px)) translateY('+(cy+sy*.12)+'px)';else robot.style.transform='';requestAnimationFrame(loop)})();
+  }
+
+  /* contadores */
+  var co=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,end=+el.dataset.count,t0=performance.now();(function tick(n){var p=Math.min(1,(n-t0)/1200);el.textContent=String(Math.round(end*(1-Math.pow(1-p,3)))).padStart(2,'0');if(p<1)requestAnimationFrame(tick)})(t0);co.unobserve(el)})},{threshold:.6});
+  document.querySelectorAll('.count').forEach(function(c){co.observe(c)});
+
+  /* fade dos blocos */
+  var ao=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');ao.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-anim]').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';ao.observe(el)});
+
+  /* link ativo */
+  var links=[].slice.call(document.querySelectorAll('.nav-links a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function updNav(){var y=scrollY+innerHeight*.35,cur=null;secs.forEach(function(s){if(s&&s.offsetTop<=y)cur=s});links.forEach(function(a){a.classList.toggle('active',!!cur&&a.getAttribute('href')==='#'+cur.id)})}
+
+  var tick=false;
+  addEventListener('scroll',function(){sy=scrollY;if(tick)return;tick=true;requestAnimationFrame(function(){updReveal();updNav();tick=false})},{passive:true});
+  addEventListener('resize',updReveal,{passive:true});updReveal();updNav();
+
+  /* terminal: digita quando aparece */
+  var t=document.getElementById('typed'),items=[].slice.call(document.querySelectorAll('#ssteps li')),txt='Resuma as conversas de hoje e avise o time sobre quem quer comprar.';
+  function finish(){items.forEach(function(l){l.classList.add('on','done')})}
+  var started=false,to=new IntersectionObserver(function(es){if(!es[0].isIntersecting||started)return;started=true;to.disconnect();
+    if(reduced){t.textContent=txt;finish();return}
+    var i=0;(function type(){t.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(type,30);else run(0)})();
+    function run(n){if(n>=items.length)return;items[n].classList.add('on');setTimeout(function(){items[n].classList.add('done');run(n+1)},800)}
+  },{threshold:.5});
+  to.observe(document.querySelector('.term'));
+
+  /* chat (lógica do site original) */
+  var log=document.getElementById('log'),inp=document.getElementById('msg');
+  function hello(){var h=new Date().getHours();return (h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+'! Tudo bem? Sou o assistente da G2 Tech. Posso explicar o que fazemos, como começar, valores ou prazos. É só escolher uma pergunta ou escrever a sua.'}
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  var IN=[
+  {w:1,k:['oi','ola','bom dia','boa tarde','boa noite','e ai','eae','opa','salve','hello','hey','tudo bem'],a:hello},
+  {w:2,k:['prazo','quanto tempo','tempo leva','leva quanto','demor','quando fica','quando entrega','entrega','cronograma','duracao','semanas','meses','urgente','rapido'],a:'O prazo depende do tamanho e da complexidade de cada projeto, então não passo um número genérico. No diagnóstico a equipe define o escopo e combina o cronograma, começando por um protótipo pequeno para você ver resultado cedo. Para saber o prazo do seu caso, chame a equipe no Instagram @g2tech.ia.'},
+  {w:2,k:['custa','custo','preco','valor','orcament','mensalidade','investimento','pagar'],a:'Os valores dependem do projeto, então não existe uma tabela fixa. Por isso começamos com um diagnóstico, para você saber o que faz sentido antes de investir. Para um orçamento, chame a equipe no Instagram @g2tech.ia.'},
+  {w:1,k:['comec','inici','primeiro passo','contrat','como funciona','etapas'],a:'É simples: você conta sua rotina, a equipe aponta onde a IA economiza mais tempo e monta um protótipo para você testar.'},
+  {w:1,k:['fazem','servic','oferec','ajud','automa','agente','inteligencia artificial','chatbot','bot','analise','conteudo','solucoes'],a:'Criamos automações de processos, agentes de IA para atendimento, análises de dados, conteúdo e treinamentos para equipes.'},
+  {w:1,k:['whatsapp','integr','ferrament','sistema','planilha','crm'],a:'Podemos avaliar integrações com WhatsApp, planilhas e outras ferramentas. O que dá para integrar depende de cada ferramenta, e a equipe confirma isso no diagnóstico.'},
+  {w:2,k:['segur','lgpd','privacidade','confiden','sigilo','meus dados','vazamento'],a:'Tratamos os dados da sua empresa com cuidado e combinamos com você o que pode ou não ser usado. Detalhes de segurança e de LGPD a equipe passa para o seu caso.'},
+  {w:1,k:['treina','curso','capacit','aula','ensin'],a:'Oferecemos treinamentos para a sua equipe aprender a usar IA no trabalho, com exemplos do dia a dia. O formato é combinado conforme a necessidade.'},
+  {w:1,k:['quem sao','quem e','sobre voces','g2 tech'],a:'A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais, com automações, agentes, análises e treinamento. Mais novidades no Instagram @g2tech.ia.'},
+  {w:2,k:['contato','falar com','atendente','humano','telefone','email','e-mail','chamar','mensagem','numero','instagram'],a:'Claro! O canal de contato da G2 Tech é o Instagram @g2tech.ia. Mande uma mensagem direta e a equipe responde por lá.'},
+  {w:2,k:['obrigad','valeu','tchau','ate mais'],a:'De nada! Se quiser seguir a conversa, chame a equipe no Instagram @g2tech.ia.'}];
+  var FB='Não tenho essa informação aqui e prefiro não chutar. A equipe responde direitinho pelo Instagram @g2tech.ia.';
+  function answer(q){var n=norm(q),best=null,top=0;IN.forEach(function(it){var s=0;it.k.forEach(function(k){if(new RegExp('\\b'+k).test(n))s+=it.w});if(s>top){top=s;best=it}});return best?(typeof best.a==='function'?best.a():best.a):FB}
+  function add(c,tx,l){var d=document.createElement('div');d.className='m '+c;d.textContent=tx;if(l){var a=document.createElement('a');a.className='btn btn-w';a.href='https://www.instagram.com/g2tech.ia';a.target='_blank';a.rel='noopener';a.textContent='Chamar no Instagram';d.appendChild(a)}log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function reply(q){var ty=add('bot typing','');ty.innerHTML='<span></span><span></span><span></span>';var a=answer(q);setTimeout(function(){ty.remove();add('bot',a,/@g2tech/.test(a))},850)}
+  function send(q){q=q.trim();if(!q)return;add('me',q);reply(q)}
+  function go(){send(inp.value);inp.value='';inp.focus()}
+  document.getElementById('sendb').onclick=go;
+  inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go()}};
+  document.getElementById('chips').onclick=function(e){if(e.target.classList.contains('chip'))send(e.target.textContent)};
+  add('bot',hello());
+
+  /* calculadora */
+  var c1=document.getElementById('c1'),c2=document.getElementById('c2'),c3=document.getElementById('c3');
+  function calc(){var p=+c1.value,h=+c2.value,pc=+c3.value,tt=Math.round(p*h*4.3*pc/100);
+    document.getElementById('o1').textContent=p;document.getElementById('o2').textContent=h;document.getElementById('o3').textContent=pc+'%';
+    document.getElementById('hrs').textContent=tt.toLocaleString('pt-BR');
+    document.getElementById('days').textContent='Cerca de '+Math.round(tt/8)+' dias de trabalho por mês que a equipe poderia dedicar a outras tarefas.'}
+  [c1,c2,c3].forEach(function(x){x.oninput=calc});calc();
+})();
+</script>
+</body>
+</html>
