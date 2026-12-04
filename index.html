@@ -135,7 +135,21 @@ h2.h{font-size:clamp(34px,4.4vw,62px);font-weight:500;font-stretch:84%;letter-sp
 .row.on p{opacity:1;transform:none}
 .bubble{position:absolute;left:0;top:0;width:220px;height:220px;margin:-110px 0 0 40px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:3;transform:scale(0);transition:transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(43,99,242,.7),0 0 0 1px rgba(255,255,255,.18)}
 .bubble.show{transform:scale(1)}
-.bubble i{position:absolute;inset:0;background-size:cover;transition:background-position .6s var(--ease)}
+.bubble{background:radial-gradient(circle at 50% 35%,#13265C 0%,#081430 55%,#030817 100%)}
+.bubble svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.85);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.bubble svg.on{opacity:1;transform:none}
+.sc-bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 2.4s var(--ease) infinite alternate}
+@keyframes bar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.sc-msg{opacity:0;animation:msg 4.8s infinite}
+@keyframes msg{0%,8%{opacity:0;transform:translateY(8px)}16%,80%{opacity:1;transform:none}92%,100%{opacity:0}}
+.sc-dot{animation:dot 1s infinite}
+@keyframes dot{40%{transform:translateY(-4px)}}
+.sc-line{stroke-dasharray:120;stroke-dashoffset:120;animation:write 4s infinite}
+@keyframes write{0%{stroke-dashoffset:120}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.sc-ring{transform:rotate(-90deg);transform-origin:110px 110px;animation:ring 3.6s var(--ease) infinite}
+@keyframes ring{0%{stroke-dashoffset:var(--c)}70%,100%{stroke-dashoffset:0}}
+.sc-pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.4);opacity:0}}
 .bubble::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 40px rgba(43,99,242,.35)}
 @media (hover:none),(max-width:820px){.row{grid-template-columns:1fr;gap:10px;padding:22px 0}.row h3{color:var(--white);transform:none!important}.row p{opacity:1;transform:none}.bubble{display:none}}
 
@@ -359,12 +373,49 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
 
 <section class="sec">
   <div class="slist2" id="slist2">
-    <div class="bubble" id="bubble" aria-hidden="true"><i id="bubbleImg"></i></div>
-    <div class="row on" data-img="assets/chip.jpg" data-pos="50% 40%"><h3>Automação de processos</h3><p>Tarefas repetitivas viram fluxos que rodam sozinhos, entre as ferramentas que você já usa.</p></div>
-    <div class="row" data-img="assets/robot-head.jpg" data-pos="50% 35%"><h3>Agentes de IA</h3><p>Assistentes que atendem, qualificam e respondem com o contexto da sua empresa, a qualquer hora.</p></div>
-    <div class="row" data-img="assets/chip.jpg" data-pos="85% 70%"><h3>Análise de dados</h3><p>Planilhas, ligações e relatórios transformados em decisões claras.</p></div>
-    <div class="row" data-img="assets/robot-hero.jpg" data-pos="50% 22%"><h3>Conteúdo com IA</h3><p>Textos, imagens e vídeos produzidos mais rápido, com a voz da sua marca.</p></div>
-    <div class="row" data-img="assets/robot-hero.jpg" data-pos="50% 70%"><h3>Treinamento</h3><p>Sua equipe aprende a usar IA no trabalho, com exemplos do seu dia a dia.</p></div>
+    <div class="bubble" id="bubble" aria-hidden="true">
+      <svg viewBox="0 0 220 220" class="on"><!-- automação -->
+        <path id="flow" d="M50 150 C 80 150, 80 70, 110 70 S 140 150, 170 150" fill="none" stroke="#2B63F2" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="50" cy="150" r="14" fill="#0E1F4D" stroke="#6FA0FF" stroke-width="2"/><circle class="sc-pulse" cx="50" cy="150" r="14" fill="none" stroke="#6FA0FF"/>
+        <circle cx="110" cy="70" r="14" fill="#0E1F4D" stroke="#6FA0FF" stroke-width="2"/>
+        <circle cx="170" cy="150" r="14" fill="#2B63F2" stroke="#fff" stroke-width="2"/><path d="M164 150l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        <circle r="5" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+      </svg>
+      <svg viewBox="0 0 220 220"><!-- agentes -->
+        <g class="sc-msg"><rect x="40" y="62" width="104" height="34" rx="14" fill="#1A2F66"/><rect x="54" y="76" width="64" height="6" rx="3" fill="#8FB2FF"/></g>
+        <g class="sc-msg" style="animation-delay:.6s"><rect x="76" y="106" width="104" height="34" rx="14" fill="#2B63F2"/><rect x="90" y="120" width="72" height="6" rx="3" fill="#fff"/></g>
+        <g class="sc-msg" style="animation-delay:1.2s"><rect x="40" y="150" width="58" height="28" rx="14" fill="#1A2F66"/><circle class="sc-dot" cx="57" cy="164" r="3.5" fill="#8FB2FF"/><circle class="sc-dot" style="animation-delay:.15s" cx="69" cy="164" r="3.5" fill="#8FB2FF"/><circle class="sc-dot" style="animation-delay:.3s" cx="81" cy="164" r="3.5" fill="#8FB2FF"/></g>
+      </svg>
+      <svg viewBox="0 0 220 220"><!-- dados -->
+        <line x1="44" y1="166" x2="176" y2="166" stroke="#2A3E78" stroke-width="2"/>
+        <rect class="sc-bar" x="52" y="110" width="16" height="56" rx="4" fill="#2A4A9E"/>
+        <rect class="sc-bar" style="animation-delay:.2s" x="78" y="92" width="16" height="74" rx="4" fill="#2B63F2"/>
+        <rect class="sc-bar" style="animation-delay:.4s" x="104" y="120" width="16" height="46" rx="4" fill="#2A4A9E"/>
+        <rect class="sc-bar" style="animation-delay:.6s" x="130" y="78" width="16" height="88" rx="4" fill="#2B63F2"/>
+        <rect class="sc-bar" style="animation-delay:.8s" x="156" y="58" width="16" height="108" rx="4" fill="#6FA0FF"/>
+        <polyline points="60,100 86,84 112,108 138,70 164,50" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" class="sc-line"/>
+      </svg>
+      <svg viewBox="0 0 220 220"><!-- conteúdo -->
+        <rect x="56" y="48" width="108" height="128" rx="12" fill="#0E1F4D" stroke="#2A4A9E" stroke-width="2"/>
+        <rect x="70" y="62" width="80" height="34" rx="6" fill="#2B63F2"/><path d="M76 90l14-14 10 10 8-8 16 12" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        <line class="sc-line" x1="70" y1="112" x2="150" y2="112" stroke="#8FB2FF" stroke-width="5" stroke-linecap="round"/>
+        <line class="sc-line" style="animation-delay:.4s" x1="70" y1="128" x2="140" y2="128" stroke="#8FB2FF" stroke-width="5" stroke-linecap="round"/>
+        <line class="sc-line" style="animation-delay:.8s" x1="70" y1="144" x2="124" y2="144" stroke="#8FB2FF" stroke-width="5" stroke-linecap="round"/>
+        <line class="sc-line" style="animation-delay:1.2s" x1="70" y1="160" x2="110" y2="160" stroke="#4E6FB8" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <svg viewBox="0 0 220 220"><!-- treinamento -->
+        <circle cx="110" cy="110" r="66" fill="none" stroke="#14275A" stroke-width="8"/>
+        <circle class="sc-ring" style="--c:415" cx="110" cy="110" r="66" fill="none" stroke="#2B63F2" stroke-width="8" stroke-linecap="round" stroke-dasharray="415"/>
+        <circle cx="110" cy="110" r="46" fill="none" stroke="#14275A" stroke-width="8"/>
+        <circle class="sc-ring" style="--c:289;animation-delay:.3s" cx="110" cy="110" r="46" fill="none" stroke="#6FA0FF" stroke-width="8" stroke-linecap="round" stroke-dasharray="289"/>
+        <path d="M92 108l18-9 18 9-18 9z M100 112v8c6 4 14 4 20 0v-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="row on"><h3>Automação de processos</h3><p>Tarefas repetitivas viram fluxos que rodam sozinhos, entre as ferramentas que você já usa.</p></div>
+    <div class="row"><h3>Agentes de IA</h3><p>Assistentes que atendem, qualificam e respondem com o contexto da sua empresa, a qualquer hora.</p></div>
+    <div class="row"><h3>Análise de dados</h3><p>Planilhas, ligações e relatórios transformados em decisões claras.</p></div>
+    <div class="row"><h3>Conteúdo com IA</h3><p>Textos, imagens e vídeos produzidos mais rápido, com a voz da sua marca.</p></div>
+    <div class="row"><h3>Treinamento</h3><p>Sua equipe aprende a usar IA no trabalho, com exemplos do seu dia a dia.</p></div>
   </div>
 </section>
 
@@ -507,9 +558,9 @@ if(hasG&&!reduce){
 }
 
 /* lista de serviços */
-{const list=document.getElementById('slist2'),rows=[...list.querySelectorAll('.row')],bub=document.getElementById('bubble'),bi=document.getElementById('bubbleImg');
+{const list=document.getElementById('slist2'),rows=[...list.querySelectorAll('.row')],bub=document.getElementById('bubble'),scenes=[...bub.querySelectorAll('svg')];
 let tx=0,ty=0,cx=0,cy=0,run=false;
-function act(r){rows.forEach(x=>x.classList.toggle('on',x===r));bi.style.backgroundImage='url('+r.dataset.img+')';bi.style.backgroundPosition=r.dataset.pos}
+function act(r){const i=rows.indexOf(r);rows.forEach(x=>x.classList.toggle('on',x===r));scenes.forEach((sv,k)=>sv.classList.toggle('on',k===i))}
 act(rows[0]);
 rows.forEach(r=>r.addEventListener('pointerenter',()=>act(r)));
 function loop(){cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;bub.style.left=cx+'px';bub.style.top=cy+'px';if(run)requestAnimationFrame(loop)}
