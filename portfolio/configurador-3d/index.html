@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurador de produto 3D | G2 Tech</title>
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 40% 40%,#10224F 0%,#060C1E 55%,#03060F 100%);color:#F4F7FD;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;outline:none}
+.panel{position:fixed;top:50%;right:24px;transform:translateY(-50%);width:300px;padding:22px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px -30px rgba(0,0,0,.8);display:grid;gap:18px}
+.panel h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.grp>span{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#C9D2E6;margin-bottom:10px}
+.grp>span b{font-weight:500;color:#8C9AB8}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(111,160,255,.45)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.3)}
+.seg button{font:inherit;font-size:13px;font-weight:600;height:36px;border:0;border-radius:10px;background:none;color:#C9D2E6;cursor:pointer;transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:#F4F7FD;color:#03060F}
+.panel input{width:100%;box-sizing:border-box;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:16px}
+.panel input:focus{outline:none;border-color:#6FA0FF}
+button:focus-visible{outline:2px solid #6FA0FF;outline-offset:2px}
+.hint{position:fixed;left:24px;bottom:22px;font-size:13px;color:#8C9AB8}
+.msg{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:#8C9AB8;pointer-events:none;transition:opacity .5s}
+@media (max-width:760px){
+  .panel{top:auto;bottom:10px;right:10px;left:10px;transform:none;width:auto;padding:14px 16px;gap:12px;border-radius:20px;grid-template-columns:1fr 1fr}
+  .panel h1{display:none}
+  .grp.full{grid-column:1/-1}
+  .grp>span{margin-bottom:7px;font-size:12px}
+  .sw{gap:6px}.sw button{width:28px;height:28px}
+  .seg button{height:32px;font-size:12px}
+  .panel input{height:40px}
+  .hint{top:14px;bottom:auto;left:0;right:0;text-align:center;font-size:12px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage" aria-label="Garrafa em 3D: arraste para girar"></div>
+<div class="msg" id="msg">Carregando o 3D…</div>
+<div class="panel" role="region" aria-label="Opções da garrafa">
+  <h1>Monte a sua garrafa</h1>
+  <div class="grp full"><span>Cor <b id="cName">Azul G2</b></span><div class="sw" id="colors"></div></div>
+  <div class="grp full"><span>Acabamento</span><div class="seg" id="finish"><button type="button" data-v="fosco" aria-pressed="true">Fosco</button><button type="button" data-v="brilho" aria-pressed="false">Brilhante</button><button type="button" data-v="metal" aria-pressed="false">Metálico</button></div></div>
+  <div class="grp"><span>Tampa</span><div class="seg" id="cap" style="grid-template-columns:repeat(3,1fr)"><button type="button" data-v="preta" aria-pressed="true">Preta</button><button type="button" data-v="prata" aria-pressed="false">Prata</button><button type="button" data-v="igual" aria-pressed="false">Igual</button></div></div>
+  <div class="grp"><span>Gravação</span><input id="eng" type="text" maxlength="14" value="G2 Tech" aria-label="Texto gravado na garrafa" autocomplete="off"></div>
+</div>
+<div class="hint" id="hint">Arraste para girar e use a rodinha para aproximar</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover:none)').matches;
+if(touch)document.getElementById('hint').textContent='Arraste para girar e use dois dedos para aproximar';
+const stage=document.getElementById('stage'),msg=document.getElementById('msg');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){msg.textContent='Seu navegador não conseguiu abrir o 3D.';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,.1,100);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.enablePan=false;controls.minDistance=3.8;controls.maxDistance=11;
+controls.minPolarAngle=.55;controls.maxPolarAngle=1.72;controls.autoRotate=!reduce;controls.autoRotateSpeed=1.4;
+let idle;controls.addEventListener('start',()=>{controls.autoRotate=false;clearTimeout(idle)});
+controls.addEventListener('end',()=>{clearTimeout(idle);if(!reduce)idle=setTimeout(()=>controls.autoRotate=true,6000)});
+
+const key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(3,5,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0x6FA0FF,2.2);rim.position.set(-4,3,-4);scene.add(rim);
+
+const bottle=new THREE.Group();scene.add(bottle);
+// corpo (perfil girado)
+const prof=[[0,0],[.5,0],[.56,.025],[.585,.1],[.585,1.55],[.565,1.7],[.49,1.82],[.405,1.9],[.385,1.96],[.385,2.03]].map(([x,y])=>new THREE.Vector2(x,y));
+const bodyMat=new THREE.MeshPhysicalMaterial({color:0x2B63F2});
+const body=new THREE.Mesh(new THREE.LatheGeometry(prof,128),bodyMat);bottle.add(body);
+// tampa
+const cprof=[[0,2.0],[.4,2.0],[.425,2.03],[.43,2.1],[.43,2.36],[.415,2.41],[.38,2.43],[0,2.43]].map(([x,y])=>new THREE.Vector2(x,y));
+const capMat=new THREE.MeshPhysicalMaterial({color:0x111418,roughness:.45});
+bottle.add(new THREE.Mesh(new THREE.LatheGeometry(cprof,96),capMat));
+const loop=new THREE.Mesh(new THREE.TorusGeometry(.17,.04,24,64),capMat);loop.position.set(0,2.56,0);bottle.add(loop);
+// anel de vedação
+const ring=new THREE.Mesh(new THREE.CylinderGeometry(.392,.392,.04,96,1,true),new THREE.MeshStandardMaterial({color:0x1a1d24,roughness:.6}));ring.position.y=1.995;bottle.add(ring);
+// gravação
+const ec=document.createElement('canvas');ec.width=2048;ec.height=256;const eg=ec.getContext('2d');
+const etex=new THREE.CanvasTexture(ec);etex.colorSpace=THREE.SRGBColorSpace;etex.anisotropy=8;
+const engMat=new THREE.MeshPhysicalMaterial({map:etex,transparent:true,roughness:.4,metalness:.2,depthWrite:false});
+const band=new THREE.Mesh(new THREE.CylinderGeometry(.5865,.5865,.36,128,1,true),engMat);band.position.y=.92;band.rotation.y=-Math.PI;bottle.add(band);
+// sombra no chão
+const sc=document.createElement('canvas');sc.width=sc.height=256;const sg=sc.getContext('2d'),gr=sg.createRadialGradient(128,128,0,128,128,128);
+gr.addColorStop(0,'rgba(0,0,0,.65)');gr.addColorStop(.45,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=gr;sg.fillRect(0,0,256,256);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.001;scene.add(shadow);
+
+const COLORS=[['Azul G2','#2B63F2'],['Grafite','#2A2F3A'],['Branco','#E9EDF3'],['Menta','#2FCB9B'],['Vermelho','#E5484D'],['Preto','#0B0D12']];
+const FIN={fosco:{roughness:.58,metalness:.08,clearcoat:0},brilho:{roughness:.14,metalness:.04,clearcoat:1,clearcoatRoughness:.05},metal:{roughness:.26,metalness:.88,clearcoat:.3,clearcoatRoughness:.2}};
+const st={color:'#2B63F2',finish:'fosco',cap:'preta',text:'G2 Tech'};
+
+function lum(hex){const c=new THREE.Color(hex);return .2126*c.r+.7152*c.g+.0722*c.b}
+function drawEng(){eg.clearRect(0,0,2048,256);const t=st.text.trim();if(t){const light=lum(st.color)<.35;
+  eg.font='700 150px system-ui,-apple-system,"Segoe UI",sans-serif';eg.textAlign='center';eg.textBaseline='middle';
+  eg.fillStyle=light?'rgba(236,241,250,.92)':'rgba(15,18,26,.78)';eg.fillText(t,1024,134)}
+  etex.needsUpdate=true}
+function apply(){bodyMat.color.set(st.color);Object.assign(bodyMat,{roughness:0,metalness:0,clearcoat:0,clearcoatRoughness:0},FIN[st.finish]);bodyMat.needsUpdate=true;
+  if(st.cap==='preta'){capMat.color.set('#111418');capMat.metalness=.1;capMat.roughness=.45}
+  else if(st.cap==='prata'){capMat.color.set('#C9CED6');capMat.metalness=.95;capMat.roughness=.22}
+  else{capMat.color.set(st.color);capMat.metalness=bodyMat.metalness;capMat.roughness=bodyMat.roughness}
+  capMat.needsUpdate=true;drawEng()}
+
+const cw=document.getElementById('colors');
+COLORS.forEach(([n,h],i)=>{const b=document.createElement('button');b.type='button';b.style.background=h;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',i===0);
+  b.onclick=()=>{st.color=h;document.getElementById('cName').textContent=n;[...cw.children].forEach(x=>x.setAttribute('aria-pressed',x===b));apply()};cw.appendChild(b)});
+function seg(id,keyName){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[keyName]=b.dataset.v;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));apply()})}
+seg('finish','finish');seg('cap','cap');
+document.getElementById('eng').addEventListener('input',e=>{st.text=e.target.value;drawEng()});
+apply();
+
+function frameCam(){const w=innerWidth,h=innerHeight,mob=w<=760;renderer.setSize(w,h);camera.aspect=w/h;
+  camera.fov=mob?38:30;camera.updateProjectionMatrix();
+  const off=mob?0:Math.min(1.1,(w-760)/900);
+  controls.target.set(mob?0:off*.9,mob?.45:1.25,0);
+  camera.position.set(controls.target.x,mob?1.6:2.1,mob?9.6:7.6);controls.update()}
+frameCam();addEventListener('resize',frameCam);
+document.fonts&&document.fonts.ready.then(drawEng);
+
+let first=true;
+renderer.setAnimationLoop(()=>{if(document.hidden)return;controls.update();renderer.render(scene,camera);if(first){first=false;msg.style.opacity=0}});
+</script>
+</body>
+</html>
