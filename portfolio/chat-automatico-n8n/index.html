@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Simulação interativa da G2 Tech: atendimento automático com fluxos inteligentes (n8n) centralizando WhatsApp, Instagram e site, com dados organizados para a equipe.">
+<title>Chat automático com fluxos inteligentes — Demonstração · G2 Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3FB;--surface:#fff;--ink:#0A1A3F;--muted:#4A5878;--line:#D5DDEC;--cobalt:#2B63F2;--on-cobalt:#fff;--cy:#1E66D0;--mint:#0E9F78;--mint-soft:#E0F5EE;--amber-soft:#FBF0D3;--amber:#9A6B00;--shadow:0 1px 2px rgba(10,26,63,.06),0 12px 32px rgba(10,26,63,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#050A1C;--surface:#0B1330;--ink:#EAF1FF;--muted:#9FB0D6;--line:#1B2A58;--cobalt:#5B8CFF;--on-cobalt:#04102E;--cy:#A8E4FF;--mint:#3DDBB0;--mint-soft:#0A2E28;--amber-soft:#2A2410;--amber:#E8B93E}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.55 "Figtree",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+button,input{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0D2968,#163D98);color:#A8E4FF;display:grid;place-items:center;font:800 15px "Bricolage Grotesque",sans-serif;flex:none}
+.top h1{font-size:17px}.top p{margin:0;color:var(--muted);font-size:12.5px}
+.badge{margin-left:auto;background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:12px;padding:7px 12px;border-radius:999px}
+.back{color:var(--muted);text-decoration:none;font-size:13px}.back strong{color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:24px 20px 36px}
+.hero{background:linear-gradient(135deg,#0B1C4D,#173E9C);color:#fff;border-radius:20px;padding:28px;margin-bottom:18px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero h2{font-size:clamp(24px,3.6vw,36px);max-width:20ch}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,#3DDBB0,#7FA8F7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#C9D6F5;margin:12px 0 0;max-width:56ch}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{background:rgba(255,255,255,.08);border:1px solid rgba(168,228,255,.25);border-radius:14px;padding:14px}
+.metric b{display:block;font:800 20px "Bricolage Grotesque",sans-serif}.metric span{font-size:12px;color:#B7C3E6}
+.grid{display:grid;grid-template-columns:430px 1fr;gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.chat-hd{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0B7A5C,#2B63F2);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.chat-hd b{display:block;line-height:1.2}.chat-hd small{color:var(--muted)}
+.online{margin-left:auto;color:var(--mint);font-size:12.5px;font-weight:700}
+.online i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:6px}
+.channels{display:flex;gap:8px;padding:13px 16px 0;flex-wrap:wrap}
+.chan{border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;min-height:40px}
+.chan[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--on-cobalt)}
+.chan-note{padding:8px 18px 0;color:var(--muted);font-size:12.5px}
+.log{height:430px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:84%;padding:11px 15px;border-radius:18px;line-height:1.45;white-space:pre-line}
+.m.bot{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.m.me{background:var(--cobalt);color:var(--on-cobalt);border-bottom-right-radius:6px;align-self:flex-end}
+.m.sys{align-self:center;background:var(--mint-soft);color:var(--mint);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;text-align:center}
+.typing span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{40%{transform:translateY(-5px)}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.q{border:1.5px solid var(--cobalt);color:var(--cobalt);background:transparent;border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:42px}
+.q:hover{background:var(--cobalt);color:var(--on-cobalt)}
+.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.send input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--cobalt);color:var(--on-cobalt);font-weight:700;text-decoration:none;border:0;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.side{display:grid;gap:18px}
+.side .panel{padding:22px}
+.eb{display:block;font:500 12.5px "JetBrains Mono",monospace;color:var(--cy);margin-bottom:8px}
+.side h3{font-size:21px}.side .sub{color:var(--muted);margin:8px 0 18px}
+.flow{display:grid;gap:0}
+.node{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:20px}
+.node:not(:last-child)::before{content:"";position:absolute;left:19px;top:42px;bottom:2px;width:2px;background:var(--line)}
+.node.done:not(:last-child)::before{background:var(--mint)}
+.node .ic{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:var(--muted);flex:none;z-index:1;transition:.3s}
+.node.on .ic{border-color:var(--cobalt);color:var(--cobalt);box-shadow:0 0 0 5px color-mix(in srgb,var(--cobalt) 18%,transparent)}
+.node.done .ic{background:var(--mint);border-color:var(--mint);color:#fff}
+.node b{display:block}.node p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.node .tag{margin-left:auto;font:500 11px "JetBrains Mono",monospace;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr.hl td{background:color-mix(in srgb,var(--cobalt) 9%,transparent)}
+.st{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.st.ok{background:var(--mint-soft);color:var(--mint);border-color:transparent}
+.st.wait{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.cta{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta h3{font-size:21px}.cta p{color:var(--muted);margin:6px 0 0;max-width:58ch}
+.cta .acts{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+footer{max-width:1180px;margin:auto;padding:0 20px 34px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:940px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.log{height:400px}}
+@media (max-width:560px){.wrap{padding:16px 12px 28px}.metrics{grid-template-columns:1fr 1fr 1fr}.metric b{font-size:16px}.hide-m{display:none}.cta .acts{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.embedded .hero{display:none}.embedded .wrap{padding-top:16px}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="mark" aria-hidden="true">G2</div>
+  <div><h1>Chat automático com fluxos inteligentes</h1><p>Simulação de portfólio · atendimento centralizado com n8n ou ferramenta equivalente</p></div>
+  <span class="badge">Simulação — dados fictícios</span>
+  <a class="back" href="../../#portfolio" target="_top">← Portfólio <strong>G2 Tech</strong></a>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h2>WhatsApp, Instagram e site respondidos em <em>uma caixa só.</em></h2>
+      <p>Teste a simulação: escolha um canal, converse como cliente e veja o fluxo qualificar o atendimento, organizar os dados e avisar a equipe, sem ninguém precisar copiar e colar.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>3 em 1</b><span>canais centralizados</span></div>
+      <div class="metric"><b>24h</b><span>primeira resposta automática</span></div>
+      <div class="metric"><b>0</b><span>dados perdidos no caminho</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-label="Simulação de conversa">
+      <div class="chat-hd">
+        <div class="avatar" aria-hidden="true">G2</div>
+        <div><b>Atendimento da sua empresa</b><small id="chanLabel">via WhatsApp · fluxo inteligente</small></div>
+        <span class="online"><i></i>online</span>
+      </div>
+      <div class="channels" role="group" aria-label="Canal de entrada">
+        <button class="chan" type="button" data-chan="WhatsApp" aria-pressed="true">WhatsApp</button>
+        <button class="chan" type="button" data-chan="Instagram" aria-pressed="false">Instagram</button>
+        <button class="chan" type="button" data-chan="Site" aria-pressed="false">Site</button>
+      </div>
+      <p class="chan-note">Troque o canal: a conversa cai na mesma caixa de entrada da equipe.</p>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <form class="send" id="sendForm">
+        <input id="msg" type="text" placeholder="Escreva como cliente (use dados fictícios)" aria-label="Sua mensagem" autocomplete="off" enterkeyhint="send">
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-label="Fluxo inteligente">
+        <span class="eb">// bastidores do fluxo</span>
+        <h3>O que acontece a cada mensagem</h3>
+        <p class="sub">Fluxo personalizado no n8n ou em outra ferramenta, conectado aos sistemas que a empresa já usa.</p>
+        <div class="flow" id="flow">
+          <div class="node" data-node="canais"><span class="ic">01</span><div><b>Canais centralizados</b><p>WhatsApp, Instagram e site chegam na mesma fila, com origem registrada.</p></div><span class="tag">entrada</span></div>
+          <div class="node" data-node="agente"><span class="ic">02</span><div><b>Agente de IA responde</b><p>Entende a intenção, responde na hora e segue o roteiro da empresa.</p></div><span class="tag">n8n</span></div>
+          <div class="node" data-node="qualifica"><span class="ic">03</span><div><b>Qualificação automática</b><p>Coleta nome, empresa, necessidade e urgência, sem formulário chato.</p></div><span class="tag">dados</span></div>
+          <div class="node" data-node="crm"><span class="ic">04</span><div><b>Dados organizados</b><p>Lead salvo no CRM ou planilha, com histórico e status atualizados.</p></div><span class="tag">CRM</span></div>
+          <div class="node" data-node="equipe"><span class="ic">05</span><div><b>Equipe acionada</b><p>Agenda, orçamento ou transferência para atendente, com resumo pronto.</p></div><span class="tag">humano</span></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Caixa de entrada centralizada">
+        <span class="eb">// caixa de entrada única</span>
+        <h3>Atendimentos e dados recebidos</h3>
+        <p class="sub">É assim que a equipe enxerga tudo, venha de onde vier. A linha destacada é a sua simulação.</p>
+        <table class="tbl"><thead><tr><th>Cliente</th><th>Canal</th><th class="hide-m">Interesse</th><th>Status</th></tr></thead>
+        <tbody id="inbox">
+          <tr><td><b>Cliente #0987</b></td><td>Instagram</td><td class="hide-m">Orçamento</td><td><span class="st ok">Qualificado</span></td></tr>
+          <tr><td><b>Cliente #0988</b></td><td>Site</td><td class="hide-m">Agendamento</td><td><span class="st ok">Agendado</span></td></tr>
+          <tr class="hl" id="leadRow"><td><b id="leadName">Você (simulação)</b></td><td id="leadChan">WhatsApp</td><td class="hide-m" id="leadInterest">—</td><td><span class="st wait" id="leadStatus">Conversando</span></td></tr>
+        </tbody></table>
+      </section>
+    </div>
+  </div>
+
+  <section class="cta">
+    <div>
+      <h3>Quer esse fluxo atendendo na sua empresa?</h3>
+      <p>A G2 Tech desenha o fluxo para a sua rotina: canais, perguntas, integrações e o momento certo de chamar um humano. Começamos com um piloto enxuto.</p>
+    </div>
+    <div class="acts">
+      <button class="btn ghost" type="button" id="reset">Reiniciar simulação</button>
+      <a class="btn" href="../../#contato" target="_top">Falar com a G2 Tech</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span><strong>G2 Tech</strong> · automação, agentes de IA, BI e integrações para empresas</span>
+  <span>Simulação de portfólio: conversa, clientes e dados são fictícios e nada é enviado ou salvo.</span>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var log=document.getElementById('log'),quick=document.getElementById('quick'),
+    input=document.getElementById('msg'),form=document.getElementById('sendForm');
+var state={step:'intent',channel:'WhatsApp',intent:'',name:'',segment:'',detail:'',when:''};
+var INTENTS={
+  orcamento:{label:'Orçamento',ask:'Perfeito. Para montar o orçamento certo, me conta: o que você precisa resolver primeiro?',
+    opts:['Automatizar atendimento','Organizar relatórios e dados','Integrar sistemas','Outro projeto']},
+  agendar:{label:'Agendamento',ask:'Claro. Qual é o melhor momento para a nossa conversa?',
+    opts:['Hoje à tarde','Amanhã de manhã','Amanhã à tarde','Outro horário']},
+  pedido:{label:'Status do pedido',ask:'Consigo verificar. Qual é a situação que você quer acompanhar?',
+    opts:['Pedido em produção','Entrega a caminho','Segunda via / documento','Outro assunto']},
+  humano:{label:'Atendente humano',ask:'Sem problema, já chamo alguém da equipe. Antes, só para a pessoa te atender com contexto: qual é o assunto?',
+    opts:['Orçamento','Suporte','Financeiro','Outro assunto']}
+};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function scroll(){log.scrollTop=log.scrollHeight}
+function add(cls,text){var d=el('div','m '+cls,text);log.appendChild(d);scroll();return d}
+function bot(text,after){
+  var ty=add('bot typing','');ty.innerHTML='<span></span><span></span><span></span>';
+  setTimeout(function(){ty.remove();add('bot',text);if(after)after()},650);
+}
+function setQuick(opts){
+  quick.textContent='';
+  (opts||[]).forEach(function(o){
+    var b=el('button','q',o);b.type='button';
+    b.onclick=function(){handle(o)};quick.appendChild(b);
+  });
+}
+function node(name,mode){
+  var n=document.querySelector('[data-node="'+name+'"]');if(!n)return;
+  n.classList.remove('on','done');if(mode)n.classList.add(mode);
+}
+function lead(){
+  document.getElementById('leadName').textContent=state.name||'Você (simulação)';
+  document.getElementById('leadChan').textContent=state.channel;
+  document.getElementById('leadInterest').textContent=state.intent?INTENTS[state.intent].label:'—';
+}
+function status(txt,cls){
+  var s=document.getElementById('leadStatus');s.textContent=txt;s.className='st '+cls;
+}
+function greet(){
+  node('canais','done');node('agente','on');
+  bot('Olá! Sou o atendimento automático da empresa. Respondo na hora, organizo suas informações e chamo a equipe quando precisa.\n\nComo posso ajudar?',function(){
+    setQuick(['Quero um orçamento','Agendar um horário','Acompanhar meu pedido','Falar com atendente']);
+  });
+}
+function detect(text){
+  var t=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/orcament|preco|valor|custa|proposta/.test(t))return'orcamento';
+  if(/agend|horario|reuniao|marcar/.test(t))return'agendar';
+  if(/pedido|entrega|status|documento|segunda via/.test(t))return'pedido';
+  if(/humano|atendente|pessoa|suporte/.test(t))return'humano';
+  return'';
+}
+function finish(){
+  node('qualifica','done');node('crm','done');node('equipe','done');
+  var proto='G2-'+Math.floor(1000+Math.random()*9000);
+  var resumo='Pronto, '+(state.name||'tudo certo')+'! Já organizei seu atendimento:\n'
+    +'• Canal: '+state.channel+'\n• Assunto: '+INTENTS[state.intent].label
+    +(state.segment?'\n• Segmento: '+state.segment:'')
+    +(state.detail?'\n• Detalhe: '+state.detail:'')
+    +'\n• Protocolo (fictício): '+proto
+    +'\n\nOs dados já estão na caixa central da equipe, com histórico e status. '
+    +(state.intent==='humano'?'Um atendente assume daqui com todo o contexto.':'A equipe recebe o resumo e segue com você pelo mesmo canal.');
+  status(state.intent==='humano'?'Com atendente':(state.intent==='agendar'?'Agendado':'Qualificado'),'ok');
+  add('sys','Dados salvos e equipe notificada');
+  bot(resumo,function(){setQuick(['Nova simulação'])});
+  state.step='done';
+}
+function handle(text){
+  text=(text||'').trim();if(!text)return;
+  add('me',text);setQuick([]);
+  if(text==='Nova simulação'){reset();return}
+  if(state.step==='intent'){
+    var intent=detect(text);
+    if(!intent){bot('Entendi. Para te direcionar certinho, escolha uma destas opções:',function(){
+      setQuick(['Quero um orçamento','Agendar um horário','Acompanhar meu pedido','Falar com atendente'])});return}
+    state.intent=intent;lead();node('agente','done');node('qualifica','on');
+    state.step='name';
+    bot('Ótimo, vamos por esse caminho. Como posso te chamar?',function(){
+      setQuick(['Sou a Marina (exemplo)','Sou o Carlos (exemplo)'])});
+    return;
+  }
+  if(state.step==='name'){
+    state.name=text.replace(/^sou (a|o)\s+/i,'').replace(/\s*\(exemplo\)$/i,'');lead();
+    state.step='segment';
+    bot('Prazer, '+state.name+'! Sua empresa é de qual segmento?',function(){
+      setQuick(['Clínica','Imobiliária','Academia / rede','Contabilidade','Outro'])});
+    return;
+  }
+  if(state.step==='segment'){
+    state.segment=text;state.step='detail';
+    bot(INTENTS[state.intent].ask,function(){setQuick(INTENTS[state.intent].opts)});
+    return;
+  }
+  if(state.step==='detail'){
+    state.detail=text;node('qualifica','done');node('crm','on');
+    add('sys','Lead salvo no CRM com origem '+state.channel);
+    state.step='confirm';
+    bot('Perfeito. Posso registrar esse atendimento e avisar a equipe agora?',function(){
+      setQuick(['Pode registrar','Quero ajustar'])});
+    return;
+  }
+  if(state.step==='confirm'){
+    if(/ajustar/i.test(text)){state.step='detail';
+      bot('Sem problema. O que você quer ajustar ou complementar?',function(){setQuick(INTENTS[state.intent].opts)});return}
+    finish();return;
+  }
+  bot('Sua simulação já foi registrada. Toque em "Nova simulação" para testar outro caminho.',function(){setQuick(['Nova simulação'])});
+}
+form.addEventListener('submit',function(e){e.preventDefault();var v=input.value;input.value='';handle(v)});
+document.querySelectorAll('.chan').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.chan').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    state.channel=b.getAttribute('data-chan');
+    document.getElementById('chanLabel').textContent='via '+state.channel+' · fluxo inteligente';
+    lead();add('sys','Canal alterado para '+state.channel+' — mesma caixa de entrada');
+  });
+});
+function reset(){
+  state={step:'intent',channel:state.channel,intent:'',name:'',segment:'',detail:'',when:''};
+  log.textContent='';lead();status('Conversando','wait');
+  ['canais','agente','qualifica','crm','equipe'].forEach(function(n){node(n,'')});
+  greet();
+}
+document.getElementById('reset').addEventListener('click',reset);
+lead();greet();
+})();
+</script>
+</body>
+</html>

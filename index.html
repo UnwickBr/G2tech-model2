@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G2 Tech | Inteligência artificial aplicada ao seu negócio</title>
-<meta name="description" content="A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais: automações, agentes e análises que economizam tempo de verdade.">
+<title>G2 Tech | Automação, agentes de IA e BI para empresas</title>
+<meta name="description" content="A G2 Tech automatiza processos, atendimento e relatórios usando os sistemas que você já tem.">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .robot{position:absolute;top:64px;left:50%;width:clamp(380px,35vw,500px);margin-left:calc(clamp(380px,35vw,500px)/-2);z-index:10;mix-blend-mode:lighten;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 62%,transparent 92%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 62%,transparent 92%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
-.h-meta{position:absolute;top:clamp(320px,25vw,355px);left:var(--pad);z-index:20;max-width:270px;padding:18px 20px;border-radius:18px}
+.h-meta{position:absolute;top:clamp(320px,25vw,355px);left:var(--pad);z-index:20;max-width:300px;padding:18px 20px;border-radius:18px}
 .h-meta .who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:10px}
 .h-meta .who img{width:26px;height:26px;border-radius:8px}
 .h-meta .who i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(47,203,155,.18)}
@@ -352,6 +352,88 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
   .fcols{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}
   .fbot{flex-direction:column;gap:6px}
 }
+
+/* ===== novidades do site (dez/2026) ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:95;background:var(--sky);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.h-meta .pill2{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--sky);margin-bottom:10px}
+.h-meta .pill2 i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(47,203,155,.18)}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.trust span{height:36px;display:inline-flex;align-items:center;gap:8px;padding:0 15px;border-radius:999px;font-size:13px;color:#E1E7F4}
+.trust svg{width:14px;height:14px;color:var(--mint)}
+.track span svg{width:8px;height:8px}
+.segs{margin-top:30px}
+.segs b{display:block;font-size:14px;font-weight:600;color:#C9D2E6;margin-bottom:12px}
+.segs div{display:flex;flex-wrap:wrap;gap:8px}
+.segs span{height:34px;padding:0 14px;border-radius:999px;font-size:13.5px;display:inline-flex;align-items:center;color:#E1E7F4}
+.row p a{display:inline-block;margin-top:10px;color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:4px;pointer-events:auto}
+/* destaque: BI */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.feat ul{list-style:none;display:grid;gap:12px;margin:0 0 30px}
+.feat li{display:flex;gap:12px;font-size:16.5px;line-height:1.5;color:#D3DBEC}
+.feat li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--sky)}
+.acts2{display:flex;gap:10px;flex-wrap:wrap}
+.mock{position:relative;border-radius:28px;padding:24px;overflow:hidden;isolation:isolate}
+.mock::before{content:"";position:absolute;right:-20%;bottom:-40%;width:80%;aspect-ratio:1;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(43,99,242,.5),transparent)}
+.mock .mt{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:#C9D2E6}
+.mock .mt i{font-style:normal;color:var(--mint)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.kpi{border-radius:14px;padding:14px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.08)}
+.kpi b{display:block;font-size:26px;font-weight:500;font-stretch:76%;letter-spacing:-.03em;line-height:1}
+.kpi span{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:#9FACC8}
+.bars{display:flex;align-items:flex-end;gap:10px;height:190px;padding:16px;border-radius:16px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.08)}
+.bars i{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--sky),var(--cobalt));transform-origin:bottom;transform:scaleY(.08);transition:transform 1.2s var(--ease)}
+.mock.in .bars i{transform:none}
+.bars i:nth-child(2){transition-delay:.08s}.bars i:nth-child(3){transition-delay:.16s}.bars i:nth-child(4){transition-delay:.24s}.bars i:nth-child(5){transition-delay:.32s}.bars i:nth-child(6){transition-delay:.4s}
+.mock small{display:block;margin-top:14px;font-size:12.5px;color:#8C9AB8}
+/* portfólio */
+#v-portfolio[hidden],#v-home[hidden]{display:none}
+.pfv{padding:150px var(--pad) 60px}
+.back{display:inline-flex;margin-bottom:30px}
+.pfv h1{font-size:clamp(48px,7.4vw,112px);font-weight:500;font-stretch:72%;letter-spacing:-.045em;line-height:.9;max-width:12ch;outline:none}
+.pfv .intro{font-size:17px;line-height:1.65;color:var(--g1);max-width:54ch;margin-top:22px}
+.pfil{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 28px}
+.pfil .chip.on{background:var(--white);color:#000;border-color:var(--white)}
+.pfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color .4s,transform .6s var(--ease)}
+.pc:hover{border-color:rgba(111,160,255,.35);transform:translateY(-4px)}
+.pc .cv{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#06102A}
+.pc .cv img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s var(--ease)}
+.pc:hover .cv img{transform:scale(1.04)}
+.pc .cv.t{display:grid;place-items:center;background:radial-gradient(circle at 75% 120%,rgba(43,99,242,.6),transparent 60%),#06102A}
+.pc .cv.t span{font-size:clamp(64px,7vw,110px);font-weight:300;font-stretch:62%;letter-spacing:-.04em}
+.pc .bd{display:flex;flex-direction:column;gap:12px;flex:1;padding:22px 22px 24px}
+.pbadges{display:flex;flex-wrap:wrap;gap:6px}
+.pbadges span{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:#C9D2E6}
+.pbadges .ex{border-style:dashed;color:#8C9AB8}
+.pc h3{font-size:22px;font-weight:600;font-stretch:88%;letter-spacing:-.03em;line-height:1.15}
+.pc p{flex:1;font-size:14.5px;line-height:1.6;color:var(--g1)}
+.pc .pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn.o{border:1px solid rgba(255,255,255,.2);color:#fff}
+.btn.o:hover{border-color:rgba(255,255,255,.45)}
+.dlg{width:min(1200px,94vw);height:min(820px,88vh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:#03060F;color:#fff;overflow:hidden}
+.dlg::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;height:66px;padding:0 12px 0 20px;border-bottom:1px solid var(--line);font-weight:600}
+.dh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dacts{display:flex;gap:8px;flex:none}
+.dx{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.dlg iframe{display:block;width:100%;height:calc(100% - 66px);border:0;background:#fff}
+.sticky{position:fixed;left:14px;right:14px;bottom:12px;z-index:70;display:none;height:52px;border-radius:16px;align-items:center;justify-content:center;font-weight:600;font-size:15px;background:var(--white);color:#000;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);transition:transform .5s var(--ease),opacity .4s}
+.sticky.hide{transform:translateY(140%);opacity:0}
+@media (max-width:1100px){.pfgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .feat{grid-template-columns:1fr;gap:28px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bars{height:140px}
+  .acts2 .btn{flex:1}
+  .trust{display:none}
+  .segs span{font-size:13px;height:32px}
+  .pfv{padding:104px 20px 40px}
+  .pfgrid{grid-template-columns:1fr}
+  .sticky{display:flex}
+  .footer{padding-bottom:90px}
+  .dlg{width:100vw;height:100dvh;border-radius:0;border:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -360,39 +442,42 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
 
 <header class="nav glass" id="nav">
   <a href="#topo" class="logo"><img src="assets/logo.jpg" alt="Logo da G2 Tech">G2 Tech</a>
-  <nav class="links" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#demo">Teste o assistente</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></nav>
-  <a class="btn w sm mag" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Ver no Instagram</a>
+  <nav class="links" aria-label="Principal"><a href="#topo">Início</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#demo">Assistente</a><a href="#como">Processo</a><a href="#contato">Contato</a></nav>
+  <a class="btn w sm mag" href="#contato">Pedir um diagnóstico</a>
   <button class="burger glass" id="openMenu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><span><i></i><i></i></span></button>
 </header>
 
 <div id="menu" aria-hidden="true">
   <div class="top"><a href="#topo" class="logo"><img src="assets/logo.jpg" alt="">G2 Tech</a><button class="burger glass" style="display:grid" id="closeMenu" type="button" aria-label="Fechar menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <ul>
-    <li><a href="#servicos" style="transition-delay:.08s">Serviços</a></li>
-    <li><a href="#demo" style="transition-delay:.13s">Teste o assistente</a></li>
-    <li><a href="#como" style="transition-delay:.18s">Como funciona</a></li>
-    <li><a href="#faq" style="transition-delay:.23s">Dúvidas</a></li>
-    <li><a href="#contato" style="transition-delay:.28s">Contato</a></li>
+    <li><a href="#topo" style="transition-delay:.06s">Início</a></li>
+    <li><a href="#servicos" style="transition-delay:.1s">Serviços</a></li>
+    <li><a href="#portfolio" style="transition-delay:.14s">Portfólio</a></li>
+    <li><a href="#demo" style="transition-delay:.18s">Assistente</a></li>
+    <li><a href="#como" style="transition-delay:.22s">Processo</a></li>
+    <li><a href="#contato" style="transition-delay:.26s">Contato</a></li>
   </ul>
-  <a class="btn c" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Ver no Instagram</a>
+  <a class="btn c" href="#contato">Pedir um diagnóstico</a>
 </div>
 
+<div class="prog" id="prog" aria-hidden="true"></div>
 <main id="topo">
+<div id="v-home">
 <section class="hero" aria-label="Início">
-  <h1 class="hero-title t-front" id="tFront">IA que resolve o trabalho,</h1>
+  <h1 class="hero-title t-front" id="tFront">Inteligência artificial para<span class="sr"> automatizar, atender, analisar, escalar e criar</span></h1>
   <img class="robot" id="robot" src="assets/robot-hero.jpg" alt="" aria-hidden="true">
-  <p class="hero-title t-back" id="tBack" aria-hidden="true">não só impressiona.</p>
+  <p class="hero-title t-back" id="tBack" aria-hidden="true">automatizar.</p>
 
   <div class="h-meta glass hx">
-    <div class="who"><img src="assets/logo.jpg" alt="">Assistente G2<i></i></div>
-    <p>A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais: automações, agentes e análises que economizam tempo de verdade.</p>
+    <div class="pill2"><i></i>Automação · Agentes de IA · BI e dados</div>
+    <p>Sua equipe perde horas com tarefas repetitivas, cliente esperando resposta e decisão tomada no escuro? A G2 Tech automatiza processos, atendimento e relatórios usando os sistemas que você já tem.</p>
   </div>
 
   <img class="h-head" src="assets/robot-head.jpg" alt="" aria-hidden="true">
 
   <div class="h-left hx">
-    <div class="tags"><span class="tag glass">Automação de processos</span><span class="tag glass">Agentes de IA</span><span class="tag glass">Análise de dados</span></div>
-    <div class="acts"><a class="btn w mag" href="#contato">Quero conversar</a><a class="btn glass mag" href="#servicos">Ver o que fazemos</a></div>
+    <div class="trust"><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem trocar seus sistemas</span><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Protótipo antes de expandir</span><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem tecnicês</span></div>
+    <div class="acts"><a class="btn w mag" href="#contato">Pedir um diagnóstico</a><a class="btn glass mag" href="#portfolio">Ver demonstrações</a></div>
   </div>
 
   <div class="h-stats glass hx">
@@ -401,28 +486,34 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
   </div>
 </section>
 
-<div class="mq" aria-label="Serviços"><div class="track">
-  <span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/></svg>Automação de processos</span>
-  <span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 11v2M15 11v2"/></svg>Agentes de IA</span>
-  <span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análise de dados</span>
-  <span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Conteúdo com IA</span>
-  <span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Treinamento</span>
-  <span class="glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/></svg>Automação de processos</span>
-  <span class="glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 11v2M15 11v2"/></svg>Agentes de IA</span>
-  <span class="glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análise de dados</span>
-  <span class="glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Conteúdo com IA</span>
-  <span class="glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Treinamento</span>
+<div class="mq" aria-hidden="true"><div class="track">
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Atendimento respondido na hora</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Relatórios em tempo real</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>BI e dashboards</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Automação de processos</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Agentes de IA</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Integrações entre sistemas</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Apps iOS e Android</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Treinamento de equipes</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Atendimento respondido na hora</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Relatórios em tempo real</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>BI e dashboards</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Automação de processos</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Agentes de IA</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Integrações entre sistemas</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Apps iOS e Android</span>
+  <span class="glass"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Treinamento de equipes</span>
 </div></div>
 
 <section class="statement">
-  <h2 class="reveal">A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais: automações, agentes e análises que economizam tempo de verdade.</h2>
+  <h2 class="reveal">Começamos pelo gargalo que mais custa caro na sua rotina e escolhemos a ferramenta depois. Nada de tecnologia pela tecnologia.</h2>
 </section>
 
 <section class="split" id="servicos">
   <div>
-    <h2 class="h">Soluções para cada etapa da sua operação</h2>
-    <p class="lead">Começamos pelo problema do seu negócio e escolhemos a ferramenta depois.</p>
-    <a href="#contato" class="btn c mag">Quero conversar</a>
+    <h2 class="h">Onde a IA devolve tempo e dinheiro para a sua empresa</h2>
+    <div class="segs"><b>Para quem faz sentido:</b><div><span class="glass">Clínicas</span><span class="glass">Imobiliárias</span><span class="glass">Contabilidades</span><span class="glass">Academias e redes com várias unidades</span><span class="glass">Prestadores de serviço</span><span class="glass">Comércio e distribuição</span></div></div>
+    <a href="#contato" class="btn c mag" style="margin-top:30px">Pedir um diagnóstico</a>
   </div>
   <div class="media">
     <img id="chip" src="assets/chip.jpg" alt="Processador iluminado em azul sobre uma placa de circuito">
@@ -448,18 +539,39 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
       <i style="background-image:url(assets/svc-camera.jpg)"></i>
       <i style="background-image:url(assets/svc-laptop.jpg)"></i>
     </div>
-    <div class="row on"><h3>Automação de processos</h3><p>Tarefas repetitivas viram fluxos que rodam sozinhos, entre as ferramentas que você já usa.</p></div>
-    <div class="row"><h3>Agentes de IA</h3><p>Assistentes que atendem, qualificam e respondem com o contexto da sua empresa, a qualquer hora.</p></div>
-    <div class="row"><h3>Análise de dados</h3><p>Planilhas, ligações e relatórios transformados em decisões claras.</p></div>
-    <div class="row"><h3>Conteúdo com IA</h3><p>Textos, imagens e vídeos produzidos mais rápido, com a voz da sua marca.</p></div>
-    <div class="row"><h3>Treinamento</h3><p>Sua equipe aprende a usar IA no trabalho, com exemplos do seu dia a dia.</p></div>
+    <div class="row on"><h3>Automação de processos</h3><p>Cobrança, agendamento, follow-up e cadastros rodando sozinhos entre as ferramentas que você já usa. Sua equipe para de copiar e colar e volta a atender e vender.</p></div>
+    <div class="row"><h3>Agentes de IA</h3><p>Cliente chamou no WhatsApp ou no Instagram fora do horário? O agente responde na hora, qualifica o interesse e só chama sua equipe quando é hora de fechar.</p></div>
+    <div class="row"><h3>BI e análise de dados</h3><p>Receita, vendas, retenção e financeiro de todas as unidades em uma tela só, sem depender de planilha atualizada na mão.<br><a href="#portfolio">Ver demonstração de BI</a></p></div>
+    <div class="row"><h3>Conteúdo com IA</h3><p>Textos, imagens e vídeos produzidos mais rápido, com a voz da sua marca e sem travar a rotina de quem vende.</p></div>
+    <div class="row"><h3>Treinamento</h3><p>Sua equipe aprende a usar IA no trabalho, com exemplos reais do dia a dia dela, não com teoria genérica.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="destaque">
+  <div class="feat">
+    <div>
+      <h2 class="h">Veja funcionando, não só prometido</h2>
+      <p class="lead">Montamos um BI completo de uma rede com várias unidades para você testar agora: filtre por unidade e período e navegue pelos módulos como faria na sua empresa.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Receita, churn e renovação por unidade, lado a lado</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Funil comercial: de onde vem cada cliente e onde ele se perde</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Alertas de retenção e financeiro antes do mês fechar</li>
+      </ul>
+      <div class="acts2"><a class="btn w mag" href="#portfolio">Abrir o portfólio</a><a class="btn glass mag" href="#contato">Quero um BI assim</a></div>
+    </div>
+    <div class="mock glass" id="mock" aria-hidden="true">
+      <div class="mt"><span>BI de gestão · Rede com várias unidades</span></div>
+      <div class="kpis"><div class="kpi"><b>6 KPIs</b><span>sempre visíveis</span></div><div class="kpi"><b>4 módulos</b><span>executivo ao financeiro</span></div><div class="kpi"><b>8 unidades</b><span>comparadas na mesma tela</span></div><div class="kpi"><b>1 tela</b><span>para a decisão do dia</span></div></div>
+      <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:64%"></i><i style="height:78%"></i><i style="height:92%"></i></div>
+      <small>Demonstração interativa com dados fictícios.</small>
+    </div>
   </div>
 </section>
 
 <section class="sec demo" id="demo">
   <div>
-    <h2 class="h">Converse com um assistente de IA</h2>
-    <p class="lead" style="margin-bottom:0">Veja como um atendimento automatizado responde. Escolha uma pergunta ou escreva a sua.</p>
+    <h2 class="h">Teste como o seu cliente seria atendido</h2>
+    <p class="lead" style="margin-bottom:0">Este é o tipo de resposta que um agente da G2 Tech daria no seu WhatsApp ou Instagram, inclusive fora do horário comercial. Escolha uma pergunta ou escreva a sua.</p>
     <div class="chips" id="chips"><button class="chip glass" type="button">O que vocês fazem?</button><button class="chip glass" type="button">Como começar?</button><button class="chip glass" type="button">Quanto custa?</button><button class="chip glass" type="button">Qual o prazo?</button><button class="chip glass" type="button">Integra com WhatsApp?</button><button class="chip glass" type="button">Falar com a equipe</button></div>
   </div>
   <div class="chat glass">
@@ -488,10 +600,10 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
       <div class="track4" id="track4"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
     <div class="slist">
-      <div class="sitem on" data-name="Diagnóstico"><small>Passo 1</small><h4>Diagnóstico</h4><p>Entendemos sua rotina e achamos onde a IA economiza mais tempo.</p></div>
-      <div class="sitem" data-name="Protótipo"><small>Passo 2</small><h4>Protótipo</h4><p>Você vê uma versão funcionando antes de decidir seguir.</p></div>
-      <div class="sitem" data-name="Implantação"><small>Passo 3</small><h4>Implantação</h4><p>Conectamos a solução às suas ferramentas e treinamos o time.</p></div>
-      <div class="sitem" data-name="Evolução"><small>Passo 4</small><h4>Evolução</h4><p>Medimos os resultados e ajustamos o que for preciso.</p></div>
+      <div class="sitem on" data-name="Diagnóstico"><small>Passo 1</small><h4>Diagnóstico</h4><p>Mapeamos sua rotina e você sai sabendo onde a IA economiza mais tempo, em ordem de prioridade.</p></div>
+      <div class="sitem" data-name="Protótipo"><small>Passo 2</small><h4>Protótipo</h4><p>Você testa uma versão funcionando, com a sua equipe, antes de decidir expandir.</p></div>
+      <div class="sitem" data-name="Implantação"><small>Passo 3</small><h4>Implantação</h4><p>Conectamos aos sistemas que você já usa e treinamos o time para operar sem depender da gente.</p></div>
+      <div class="sitem" data-name="Evolução"><small>Passo 4</small><h4>Evolução</h4><p>Acompanhamos os números e ajustamos o que for preciso para o resultado continuar crescendo.</p></div>
     </div>
   </div>
 </section>
@@ -503,31 +615,58 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
     <div class="q"><button type="button" aria-expanded="false">Quanto tempo leva para ter algo funcionando?<i class="glass"></i></button><div class="a"><div><p>Depende do projeto. No diagnóstico definimos um primeiro protótipo pequeno para você ver resultado cedo.</p></div></div></div>
     <div class="q"><button type="button" aria-expanded="false">Funciona com as ferramentas que já uso?<i class="glass"></i></button><div class="a"><div><p>Na maioria dos casos sim. Avaliamos as ferramentas da sua rotina antes de propor a solução.</p></div></div></div>
     <div class="q"><button type="button" aria-expanded="false">Meus dados ficam seguros?<i class="glass"></i></button><div class="a"><div><p>Tratamos os dados da sua empresa com cuidado e combinamos com você o que pode ou não ser usado.</p></div></div></div>
+    <div class="q"><button type="button" aria-expanded="false">Preciso trocar de sistema?<i class="glass"></i></button><div class="a"><div><p>Não. Trabalhamos sobre as ferramentas que você já usa, conectando uma na outra. Se alguma integração não for possível, você fica sabendo no diagnóstico, antes de investir.</p></div></div></div>
+    <div class="q"><button type="button" aria-expanded="false">E se não funcionar para a minha empresa?<i class="glass"></i></button><div class="a"><div><p>É para isso que existe o protótipo: você vê funcionando em escala pequena, com a sua rotina real, antes de qualquer expansão.</p></div></div></div>
   </div>
 </section>
 
 <section class="cta" id="contato">
   <div class="halo" aria-hidden="true"></div>
   <img class="lg" src="assets/logo.jpg" alt="Logo da G2 Tech">
-  <h2>Vamos descobrir o que a IA pode fazer pelo seu negócio?</h2>
-  <p>Acompanhe dicas e novidades no Instagram ou mande uma mensagem direta contando o que você precisa.</p>
+  <h2>Qual tarefa está roubando o tempo da sua equipe?</h2>
+  <p>Mande uma mensagem direta no Instagram com a palavra <strong>diagnóstico</strong> e conte, em uma frase, o maior gargalo da sua operação. A gente responde com os próximos passos.</p>
   <div class="cta-row"><a class="btn w mag" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Chamar no Instagram</a><a class="btn glass mag" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">@g2tech.ia</a></div>
 </section>
+</div>
+
+<div id="v-portfolio" hidden>
+  <section class="pfv">
+    <a class="btn glass sm back" href="#topo">Voltar para o início</a>
+    <h1 id="pft" tabindex="-1">Projetos que saem do papel</h1>
+    <p class="intro">BI e dashboards, demonstrações 3D, aplicativos e chatbots. Abra as demos aqui mesmo, sem sair da página, e imagine cada uma rodando na sua empresa.</p>
+    <div class="pfil" id="pfil" role="group" aria-label="Filtrar projetos"></div>
+    <div class="pfgrid" id="pf"></div>
+  </section>
+  <section class="cta">
+    <div class="halo" aria-hidden="true"></div>
+    <img class="lg" src="assets/logo.jpg" alt="Logo da G2 Tech">
+    <h2>Gostou de alguma demonstração?</h2>
+    <p>Mande uma mensagem no Instagram contando qual delas faria diferença na sua empresa. A gente adapta para a sua realidade.</p>
+    <div class="cta-row"><a class="btn w mag" href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Chamar no Instagram</a><a class="btn glass mag" href="#topo">Voltar para o início</a></div>
+  </section>
+</div>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dt">
+  <div class="dh"><span id="dt"></span><div class="dacts"><a class="btn glass sm" id="dopen" href="#" target="_blank" rel="noopener">Abrir em nova aba</a><button class="dx glass" id="dx" type="button" aria-label="Fechar demonstração"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+  <iframe id="fr" title="Demonstração do projeto" sandbox="allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
+</dialog>
 </main>
+<a class="sticky" id="sticky" href="#contato">Pedir um diagnóstico</a>
 
 <footer class="footer">
   <div class="ftop">
     <a href="#topo" class="logo"><img src="assets/logo.jpg" alt="">G2 Tech</a>
     <div class="fcols">
-      <div><h5>Navegação</h5><a href="#servicos">Serviços</a><a href="#demo">Teste o assistente</a><a href="#como">Como funciona</a></div>
+      <div><h5>Navegação</h5><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#demo">Assistente</a><a href="#como">Processo</a></div>
       <div><h5>Ajuda</h5><a href="#faq">Dúvidas</a><a href="#calculadora">Calculadora</a><a href="#contato">Contato</a></div>
       <div><h5>Social</h5><a href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/g2tech.ia" target="_blank" rel="noopener">@g2tech.ia</a></div>
     </div>
   </div>
-  <div class="fbot"><span>© 2026 G2 Tech. Todos os direitos reservados.</span><span>Inteligência artificial aplicada ao seu negócio</span></div>
+  <div class="fbot"><span>© 2026 G2 Tech. Todos os direitos reservados.</span><span>Automação, agentes de IA e BI para empresas</span></div>
 </footer>
 </div>
 
+<script src="portfolio-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -550,16 +689,37 @@ function setMenu(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidd
 ob.onclick=()=>setMenu(true);
 document.getElementById('closeMenu').onclick=()=>setMenu(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-  const id=a.getAttribute('href');const el=id==='#topo'?document.body:document.querySelector(id);if(!el)return;
-  e.preventDefault();setMenu(false);
-  if(lenis)lenis.scrollTo(el,{offset:id==='#topo'?0:-40,duration:1.4});else el.scrollIntoView({behavior:reduce?'auto':'smooth'});
-}));
+/* navegação entre a página inicial e o portfólio */
+const vHome=document.getElementById('v-home'),vPf=document.getElementById('v-portfolio'),pfLink=[...document.querySelectorAll('a[href="#portfolio"]')];
+const TITLE={home:document.title,pf:'Portfólio | G2 Tech'};
+let pfOpen=false;
+function goTo(id,smooth){const el=id==='#topo'||!id?null:document.querySelector(id);
+  if(!el){lenis?lenis.scrollTo(0,{immediate:!smooth,duration:1.2}):scrollTo({top:0,behavior:smooth&&!reduce?'smooth':'auto'});return}
+  if(lenis)lenis.scrollTo(el,{offset:-40,immediate:!smooth,force:true,duration:1.4});else el.scrollIntoView({behavior:smooth&&!reduce?'smooth':'auto'})}
+function showPf(pf){if(pf===pfOpen)return;pfOpen=pf;vHome.hidden=pf;vPf.hidden=!pf;document.title=pf?TITLE.pf:TITLE.home;
+  pfLink.forEach(a=>pf?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(lenis){lenis.resize();lenis.scrollTo(0,{immediate:true,force:true})}else scrollTo(0,0);
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+  if(pf)document.getElementById('pft').focus({preventScroll:true});
+  updNav();updSticky();}
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(h==='portfolio'){showPf(true);return}
+  const wasPf=pfOpen;showPf(false);
+  if(h&&h!=='topo')setTimeout(()=>{if(lenis)lenis.resize();goTo('#'+h,false)},60);else if(wasPf)goTo('#topo',false)}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute('href');if(id==='#'){return}
+  setMenu(false);
+  if(id==='#portfolio'){if(location.hash==='#portfolio'){e.preventDefault();showPf(true)}return}
+  e.preventDefault();
+  if(pfOpen){history.pushState(null,'',id==='#topo'?location.pathname:id);showPf(false);setTimeout(()=>{if(lenis)lenis.resize();goTo(id,false)},60);return}
+  goTo(id,true);
+});
 
 /* nav */
 const nav=document.getElementById('nav');let lastY=0;
 const links=[...document.querySelectorAll('.links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-function updNav(){const y=scrollY;nav.classList.toggle('hide',y>lastY&&y>500);lastY=y;const mid=y+innerHeight*.4;let cur=null;secs.forEach(s=>{if(s&&s.getBoundingClientRect().top+scrollY<=mid)cur=s});links.forEach(a=>a.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id))}
+function updNav(){const y=scrollY;nav.classList.toggle('hide',y>lastY&&y>500);lastY=y;if(pfOpen){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#portfolio'));return}const mid=y+innerHeight*.4;let cur=null;secs.forEach(s=>{if(s&&s.getBoundingClientRect().top+scrollY<=mid)cur=s});links.forEach(a=>a.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id))}
 
 /* word reveal */
 document.querySelectorAll('.reveal').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ')});
@@ -610,6 +770,53 @@ list.addEventListener('pointerleave',()=>{bub.classList.remove('show');run=false
 let cur=-1;function setStep(i){if(i===cur)return;cur=i;items.forEach((el,k)=>el.classList.toggle('on',k===i));odo.style.transform='translateY('+(-25*i)+'%)';cnt.dataset.i=i;nm.textContent=items[i].dataset.name;bars.forEach((b,k)=>b.classList.toggle('on',k<=i))}
 function upd(){const mid=innerHeight*.5;let best=0,bd=1e9;items.forEach((el,k)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=k}});setStep(best)}
 addEventListener('scroll',upd,{passive:true});upd();}
+
+
+/* barra de progresso de leitura */
+const prog=document.getElementById('prog');
+function updProg(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',updProg,{passive:true});updProg();
+
+/* botão fixo no celular: some perto do contato */
+const sticky=document.getElementById('sticky');let nearCta=false;
+function updSticky(){sticky.classList.toggle('hide',nearCta||scrollY<400)}
+const ctaIO=new IntersectionObserver(es=>{nearCta=es.some(e=>e.isIntersecting);updSticky()},{threshold:.15});
+document.querySelectorAll('.cta,.footer').forEach(el=>ctaIO.observe(el));
+addEventListener('scroll',updSticky,{passive:true});
+
+/* palavra que troca no título */
+{const el=document.getElementById('tBack'),W=['automatizar','atender','analisar','escalar','criar'],CH='01<>/{}[]#$%';let wi=0;
+ function scr(w){let n=0;(function f(){let o='';for(let i=0;i<w.length;i++)o+=i<n?w[i]:CH.charAt(Math.floor(Math.random()*CH.length));el.textContent=o+'.';if(n++<w.length)setTimeout(f,45);else el.textContent=w+'.'})()}
+ if(!reduce)setInterval(()=>{if(document.hidden||pfOpen)return;wi=(wi+1)%W.length;scr(W[wi])},3200);}
+
+/* gráfico do destaque de BI */
+{const mk=document.getElementById('mock');const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){mk.classList.add('in');io.disconnect()}},{threshold:.35});io.observe(mk);if(reduce)mk.classList.add('in')}
+
+/* portfólio */
+{const DATA=window.PORTFOLIO||[],LBL=window.PF_LBL||{},COV=window.PF_COV||{};
+ const grid=document.getElementById('pf'),fil=document.getElementById('pfil'),dlg=document.getElementById('dlg'),fr=document.getElementById('fr'),dop=document.getElementById('dopen');
+ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ function openDemo(p){document.getElementById('dt').textContent=p.title;fr.removeAttribute('srcdoc');fr.removeAttribute('src');
+   if(p.demo.html){fr.srcdoc=p.demo.html;dop.style.display='none'}else{fr.src=p.demo.src;dop.href=p.demo.src;dop.style.display=''}
+   if(lenis)lenis.stop();dlg.showModal()}
+ function render(f){grid.textContent='';DATA.filter(p=>f==='all'||p.type===f).forEach(p=>{
+   const c=el('article','pc'),bd=el('div','bd'),bg=el('div','pbadges'),pa=el('div','pa');
+   if(p.img){const a=el('a','cv');if(p.demo){a.href='#portfolio';a.onclick=e=>{e.preventDefault();e.stopPropagation();openDemo(p)};a.setAttribute('aria-label','Abrir a demonstração '+p.title)}else{a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Abrir o site '+p.title)}
+     const im=el('img');im.src=p.img;im.alt='Print da página inicial do projeto '+p.title;im.loading='lazy';a.appendChild(im);c.appendChild(a)}
+   else{const cv=el('div','cv t');cv.appendChild(el('span','',COV[p.type]||''));cv.setAttribute('aria-hidden','true');c.appendChild(cv)}
+   (p.platforms||[]).forEach(x=>bg.appendChild(el('span','',x)));if(p.ex)bg.appendChild(el('span','ex','Exemplo'));
+   bd.appendChild(bg);bd.appendChild(el('h3','',p.title));bd.appendChild(el('p','',p.desc));
+   if(p.demo){const o=el('button','btn w sm','Abrir demonstração');o.type='button';o.onclick=()=>openDemo(p);pa.appendChild(o)}
+   (p.links||[]).forEach(l=>{const a=el('a','btn o sm',l.label);a.href=l.url;if(/^https?:/.test(l.url)){a.target='_blank';a.rel='noopener'}pa.appendChild(a)});
+   if(pa.children.length)bd.appendChild(pa);c.appendChild(bd);grid.appendChild(c)})}
+ [['all','Todos']].concat(Object.keys(LBL).map(k=>[k,LBL[k]])).forEach(([k,l])=>{const b=el('button','chip glass'+(k==='all'?' on':''),l);b.type='button';b.setAttribute('aria-pressed',k==='all');
+   b.onclick=()=>{[...fil.children].forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');render(k)};fil.appendChild(b)});
+ render('all');
+ document.getElementById('dx').onclick=()=>dlg.close();
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+ dlg.addEventListener('close',()=>{fr.removeAttribute('srcdoc');fr.src='about:blank';if(lenis)lenis.start()});}
+
+route();
 
 /* counters */
 const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,end=+el.dataset.count,t0=performance.now();(function tick(n){const p=Math.min(1,(n-t0)/1200);el.textContent=String(Math.round(end*(1-Math.pow(1-p,3)))).padStart(2,'0');if(p<1)requestAnimationFrame(tick)})(t0);co.unobserve(el)}),{threshold:.6});
@@ -666,7 +873,7 @@ function calc(){const p=+c1.value,h=+c2.value,pc=+c3.value,tt=Math.round(p*h*4.3
   [c1,c2,c3].forEach(paint);
   if(hasG&&!reduce){const o={v:shown};gsap.to(o,{v:tt,duration:.6,ease:'power3.out',onUpdate:()=>{hrs.textContent=Math.round(o.v).toLocaleString('pt-BR')}})}else hrs.textContent=tt.toLocaleString('pt-BR');
   shown=tt;
-  document.getElementById('days').textContent='Cerca de '+Math.round(tt/8)+' dias de trabalho por mês que a equipe poderia dedicar a outras tarefas.'}
+  document.getElementById('days').textContent='Cerca de '+Math.round(tt/8)+' dias de trabalho por mês, '+Math.round(tt*12/8)+' dias por ano, que a equipe poderia dedicar a atender e vender.'}
 [c1,c2,c3].forEach(x=>x.addEventListener('input',calc));calc();
 }
 </script>

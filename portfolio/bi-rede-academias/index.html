@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>BI de Gestão para Redes com Múltiplas Unidades — Demonstração · G2 Tech</title>
+<meta name="description" content="Demonstração interativa de BI da G2 Tech: receita, comercial, retenção e financeiro de uma rede com várias unidades em uma tela só. Dados fictícios." />
+<meta property="og:title" content="BI de Gestão para Redes com Múltiplas Unidades · G2 Tech" />
+<meta property="og:description" content="Painel demonstrativo com KPIs, filtros por unidade e período e quatro módulos de gestão. Empresa e números fictícios." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#EEF3FB; --bg2:#F8FAFD; --surface:#FFFFFF; --surface2:#F8FAFD; --line:#D5DDEC;
+    --ink:#0A1A3F; --ink2:#4A5878; --ink3:#71809F;
+    --accent:#2B63F2; --accent-ink:#1E4FD0; --accent-soft:#E3ECFE;
+    --teal:#0E9F78; --teal-soft:#E0F5EE;
+    --amber:#9A6B00; --amber-soft:#FBF0D3;
+    --red:#C22E2E; --red-soft:#FBE7E7;
+    --blue:#1E66D0; --blue-soft:#E3ECFE;
+    --heat0:#E8EFFB; --heat1:#B9D0FB; --heat2:#7FA8F7; --heat3:#2B63F2; --heat4:#0A1A3F;
+    --shadow:0 1px 2px rgba(10,26,63,.06),0 8px 24px rgba(10,26,63,.06);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#050A1C; --bg2:#0B1330; --surface:#0B1330; --surface2:#101A3E; --line:#1B2A58;
+      --ink:#EAF1FF; --ink2:#9FB0D6; --ink3:#7186B3;
+      --accent:#5B8CFF; --accent-ink:#8FB0FF; --accent-soft:#12245C;
+      --teal:#35C79A; --teal-soft:#0A2E28;
+      --amber:#E8B93E; --amber-soft:#2A2410;
+      --red:#F06868; --red-soft:#2E1616;
+      --blue:#7FA8F7; --blue-soft:#12245C;
+      --heat0:#101A3E; --heat1:#1B2A58; --heat2:#2B4A9E; --heat3:#2B63F2; --heat4:#7FA8F7;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+  button{font-family:inherit; cursor:pointer}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.5rem}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--surface); border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:40;
+  }
+  .topbar-in{max-width:1240px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .brand-mark{
+    width:42px; height:42px; border-radius:11px; flex:none;
+    background:linear-gradient(135deg,#0D2968,#163D98); color:#A8E4FF;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:15px; letter-spacing:.02em;
+  }
+  @media (prefers-color-scheme: dark){ .brand-mark{background:linear-gradient(135deg,#0D2968,#163D98); color:#A8E4FF} }
+  .brand h1{font-size:17px; margin:0; line-height:1.2; font-weight:800; letter-spacing:-.01em}
+  .brand p{margin:0; font-size:12.5px; color:var(--ink2)}
+  .top-actions{margin-left:auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .pill-badge{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--amber-soft); color:var(--amber);
+    font-size:12px; font-weight:700; padding:7px 12px; border-radius:999px; white-space:nowrap;
+  }
+  .pill-badge i{width:7px; height:7px; border-radius:50%; background:currentColor; flex:none}
+  .byline{font-size:12.5px; color:var(--ink2); white-space:nowrap}
+  .byline strong{color:var(--ink)}
+
+  .wrap{max-width:1240px; margin:0 auto; padding:22px 20px 40px}
+
+  /* ---------- Intro ---------- */
+  .intro{display:grid; grid-template-columns:1.5fr 1fr; gap:20px; margin-bottom:20px}
+  .intro-main{background:linear-gradient(135deg,#0B1C4D,#173E9C); color:#FFFFFF; border-radius:var(--radius); padding:26px 28px; position:relative; overflow:hidden}
+  @media (prefers-color-scheme: dark){ .intro-main{background:linear-gradient(135deg,#0B1C4D,#173E9C); color:#FFFFFF; border:1px solid var(--line)} }
+  .intro-main h2{font-size:clamp(22px,3.4vw,32px); line-height:1.15; margin:0 0 10px; font-weight:800; letter-spacing:-.02em; max-width:22ch}
+  .intro-main h2 em{font-style:normal; background:linear-gradient(90deg,#35C79A,#7FA8F7); -webkit-background-clip:text; background-clip:text; color:transparent}
+  
+  .intro-main p{margin:0; font-size:14.5px; opacity:.82; max-width:58ch}
+  .intro-stats{display:flex; gap:26px; margin-top:20px; flex-wrap:wrap}
+  .intro-stats div b{display:block; font-size:22px; font-weight:800; letter-spacing:-.01em}
+  .intro-stats div span{font-size:12px; opacity:.7}
+  .intro-side{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow)}
+  .intro-side h3{margin:0 0 4px; font-size:13px; text-transform:uppercase; letter-spacing:.09em; color:var(--ink3); font-weight:700}
+  .intro-side p{margin:0 0 12px; font-size:13.5px; color:var(--ink2)}
+  .source-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .source-list li{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; font-weight:600}
+  .source-list li svg{flex:none; margin-top:2px; color:var(--teal)}
+  .source-list li span{color:var(--ink2); font-weight:500}
+
+  /* ---------- Filters ---------- */
+  .filters{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; box-shadow:var(--shadow); margin-bottom:18px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .filters-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .filters-label{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--ink3); flex:none; min-width:64px}
+  .chip{
+    border:1px solid var(--line); background:var(--surface2); color:var(--ink2);
+    border-radius:999px; padding:8px 14px; font-size:13px; font-weight:600; min-height:40px;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:hover{border-color:var(--ink3)}
+  .chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .seg{display:inline-flex; background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:3px; gap:2px}
+  .seg button{border:0; background:transparent; color:var(--ink2); border-radius:7px; padding:7px 13px; font-size:13px; font-weight:600; min-height:36px}
+  .seg button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .filters-note{margin-left:auto; font-size:12.5px; color:var(--ink3)}
+
+  /* ---------- Module tabs ---------- */
+  .tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px}
+  .tab{
+    display:inline-flex; align-items:center; gap:9px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink2);
+    border-radius:11px; padding:10px 16px; font-size:14px; font-weight:700; min-height:44px;
+  }
+  .tab .num{font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; background:var(--surface2); border:1px solid var(--line); border-radius:6px; padding:2px 6px}
+  .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+  .tab[aria-selected="true"] .num{background:rgba(255,255,255,.18); border-color:transparent; color:#fff}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#050A1C} .tab[aria-selected="true"] .num{color:#050A1C} }
+
+  /* ---------- KPI cards ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:18px}
+  .kpi{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 14px; box-shadow:var(--shadow)}
+  .kpi .k-label{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--ink3); display:flex; align-items:center; gap:6px}
+  .kpi .k-value{font-size:clamp(21px,2.2vw,27px); font-weight:800; letter-spacing:-.02em; margin:6px 0 2px; font-variant-numeric:tabular-nums}
+  .kpi .k-sub{font-size:12px; color:var(--ink2)}
+  .delta{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:999px; margin-left:4px; vertical-align:1px}
+  .delta.up{background:var(--teal-soft); color:var(--teal)}
+  .delta.down{background:var(--red-soft); color:var(--red)}
+  .delta.warn{background:var(--amber-soft); color:var(--amber)}
+  .delta.good-down{background:var(--teal-soft); color:var(--teal)}
+
+  /* ---------- Panels ---------- */
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 22px}
+  .panel h3{margin:0; font-size:16px; font-weight:800; letter-spacing:-.01em}
+  .panel .p-sub{margin:3px 0 0; font-size:13px; color:var(--ink2)}
+  .panel-head{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+  .panel-head .right{margin-left:auto; font-size:12.5px; color:var(--ink3)}
+  .grid-2{display:grid; grid-template-columns:1.6fr 1fr; gap:14px; margin-bottom:14px}
+  .grid-2b{display:grid; grid-template-columns:1fr 1.6fr; gap:14px; margin-bottom:14px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px}
+  .module{display:none}
+  .module.active{display:block}
+  .module-lead{font-size:14px; color:var(--ink2); max-width:78ch; margin:0 0 16px}
+  .module-lead strong{color:var(--ink)}
+
+  /* tables */
+  .tbl{width:100%; border-collapse:collapse; font-size:13.5px}
+  .tbl th{text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink3); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line)}
+  .tbl td{padding:10px; border-bottom:1px solid var(--line); vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .num{text-align:right; font-variant-numeric:tabular-nums}
+  .tbl th.num{text-align:right}
+  .barcell{display:flex; align-items:center; gap:10px}
+  .bar{height:8px; border-radius:99px; background:var(--accent); min-width:4px}
+  .bar-track{flex:1; background:var(--surface2); border-radius:99px; height:8px; overflow:hidden; min-width:60px}
+  .bar-track .bar{height:100%}
+  .tag{display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap}
+  .tag.green{background:var(--teal-soft); color:var(--teal)}
+  .tag.amber{background:var(--amber-soft); color:var(--amber)}
+  .tag.red{background:var(--red-soft); color:var(--red)}
+  .tag.blue{background:var(--blue-soft); color:var(--blue)}
+  .tag.grey{background:var(--surface2); color:var(--ink2); border:1px solid var(--line)}
+
+  /* funnel */
+  .funnel{display:grid; gap:8px}
+  .f-step{display:flex; align-items:center; gap:12px}
+  .f-bar{height:44px; border-radius:9px; display:flex; align-items:center; padding:0 14px; color:#fff; font-weight:700; font-size:13.5px; min-width:120px}
+  @media (prefers-color-scheme: dark){ .f-bar{color:#050A1C} }
+  .f-meta{font-size:12.5px; color:var(--ink2)}
+  .f-meta b{color:var(--ink)}
+
+  /* channel bars */
+  .chan{display:grid; gap:14px}
+  .chan-row{display:grid; grid-template-columns:110px 1fr 86px; gap:12px; align-items:center; font-size:13px}
+  .chan-row .c-name{font-weight:700}
+  .chan-row .c-val{text-align:right; font-variant-numeric:tabular-nums; color:var(--ink2)}
+  .chan-row .c-val b{color:var(--ink)}
+
+  /* heatmap */
+  .heat-wrap{overflow:visible}
+  .heat{display:grid; grid-template-columns:44px repeat(12,1fr); gap:4px; font-size:11px}
+  .heat .h-head{color:var(--ink3); font-weight:600; text-align:center; padding:2px 0}
+  .heat .h-day{color:var(--ink2); font-weight:700; display:flex; align-items:center}
+  .heat .cell{height:26px; border-radius:6px; background:var(--heat0)}
+  .heat .l1{background:var(--heat1)} .heat .l2{background:var(--heat2)} .heat .l3{background:var(--heat3)} .heat .l4{background:var(--heat4)}
+  .heat-legend{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink2); margin-top:12px; flex-wrap:wrap}
+  .heat-legend .cell{width:18px; height:12px; border-radius:3px}
+
+  /* risk list */
+  .risk{display:grid; gap:10px}
+  .risk-item{display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:11px; padding:12px 14px; background:var(--surface2)}
+  .avatar{width:38px; height:38px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; background:var(--accent-soft); color:var(--accent-ink)}
+  .risk-item .r-main{flex:1; min-width:0}
+  .risk-item .r-main b{font-size:13.5px}
+  .risk-item .r-main p{margin:1px 0 0; font-size:12.5px; color:var(--ink2)}
+  .risk-item .r-days{text-align:right; flex:none}
+  .risk-item .r-days b{display:block; font-size:16px}
+  .risk-item .r-days span{font-size:11px; color:var(--ink3)}
+
+  /* donut legend */
+  .legend{display:grid; gap:10px; font-size:13.5px}
+  .legend div{display:flex; align-items:center; gap:9px}
+  .legend i{width:12px; height:12px; border-radius:4px; flex:none}
+  .legend b{margin-left:auto; font-variant-numeric:tabular-nums}
+  .legend span{color:var(--ink2)}
+
+  /* insight callout */
+  .insight{
+    border-radius:var(--radius); padding:18px 20px; margin-bottom:14px;
+    background:var(--accent-soft); border:1px solid var(--line);
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .insight svg{flex:none; color:var(--accent-ink); margin-top:2px}
+  .insight p{margin:0; font-size:14px}
+  .insight p b{color:var(--accent-ink)}
+
+  /* footer / cta */
+  .cta{
+    margin-top:22px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 26px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; box-shadow:var(--shadow);
+  }
+  .cta h3{margin:0 0 4px; font-size:19px; font-weight:800; letter-spacing:-.01em}
+  .cta p{margin:0; font-size:13.5px; color:var(--ink2); max-width:62ch}
+  .cta .steps{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+  .step-chip{border:1px solid var(--line); background:var(--surface2); border-radius:10px; padding:10px 14px; font-size:13px; font-weight:700; display:flex; gap:8px; align-items:center}
+  .step-chip span{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--accent-ink); font-weight:600}
+  footer{max-width:1240px; margin:0 auto; padding:0 20px 34px; font-size:12.5px; color:var(--ink3); display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between}
+
+  svg text{font-family:"Plus Jakarta Sans",sans-serif}
+  .axis{font-size:10.5px; fill:var(--ink3)}
+  .gridline{stroke:var(--line); stroke-width:1}
+
+  @media (max-width:1020px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .grid-2,.grid-2b{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    .intro{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .hide-m{display:none !important}
+  }
+  @media (max-width:600px){
+    .wrap{padding:16px 14px 32px}
+    .topbar-in{padding:12px 14px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .panel{padding:16px}
+    .heat{grid-template-columns:34px repeat(12,1fr); gap:3px}
+    .heat .cell{height:20px}
+    .chan-row{grid-template-columns:92px 1fr 70px}
+    .tbl{font-size:12.5px}
+    .tbl th,.tbl td{padding:8px 6px}
+    .tbl th{min-width:0 !important}
+    .barcell{gap:6px}
+    .bar-track{min-width:34px}
+    .filters-label{min-width:0; width:100%}
+    .filters-note{margin-left:0}
+    .tab{flex:1 1 44%; justify-content:center}
+    .cta .steps{margin-left:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+.embedded .intro{display:none}.embedded .wrap{padding-top:16px}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">G2</div>
+      <div>
+        <h1>BI de Gestão para Redes com Múltiplas Unidades</h1>
+        <p>Demonstração de portfólio · exemplo aplicado a uma rede de academias</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill-badge"><i></i> Demonstração — dados fictícios</span>
+      <a class="byline" href="../../#portfolio" target="_top" style="text-decoration:none">← Portfólio <strong>G2 Tech</strong></a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <section class="intro" aria-label="Apresentação da demonstração">
+    <div class="intro-main">
+      <h2>Toda a operação em <em>uma tela só.</em></h2>
+      <p>Esta demonstração mostra como uma rede com várias unidades pode acompanhar vendas, renovação, churn, ocupação e receita em tempo real, usando os dados que a empresa já gera, sem trocar de sistema. Explore os filtros e os quatro módulos abaixo.</p>
+      <div class="intro-stats">
+        <div><b>8</b><span>unidades fictícias comparadas lado a lado</span></div>
+        <div><b>4</b><span>módulos de gestão integrados</span></div>
+        <div><b>6</b><span>KPIs principais sempre visíveis</span></div>
+      </div>
+    </div>
+    <aside class="intro-side">
+      <h3>De onde vêm os dados</h3>
+      <p>Em um projeto real, o painel se conecta às fontes que a empresa já usa:</p>
+      <ul class="source-list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Sistema de gestão <span>— alunos, planos e contratos</span></div></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Catraca / frequência <span>— check-ins por hora e unidade</span></div></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Financeiro <span>— Pix, cartão, boletos e agregadores</span></div></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Comercial <span>— redes sociais, mensageria e indicações</span></div></li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filters" aria-label="Filtros do painel">
+    <div class="filters-row" id="unitFilters">
+      <span class="filters-label">Unidade</span>
+      <!-- chips gerados via JS -->
+    </div>
+    <div class="filters-row">
+      <span class="filters-label">Período</span>
+      <div class="seg" role="group" aria-label="Período de análise" id="periodSeg">
+        <button type="button" data-period="30" aria-pressed="true">Últimos 30 dias</button>
+        <button type="button" data-period="90" aria-pressed="false">Trimestre</button>
+        <button type="button" data-period="365" aria-pressed="false">Últimos 12 meses</button>
+      </div>
+      <span class="filters-note" id="filterNote">Mostrando: rede completa · últimos 30 dias</span>
+    </div>
+  </section>
+
+  <!-- KPI STRIP -->
+  <section class="kpis" id="kpiStrip" aria-label="Indicadores principais"></section>
+
+  <!-- MODULE TABS -->
+  <nav class="tabs" role="tablist" aria-label="Módulos do BI">
+    <button type="button" class="tab" role="tab" id="tab-exec" aria-selected="true" aria-controls="mod-exec" data-tab="exec"><span class="num">01</span> Executivo da rede</button>
+    <button type="button" class="tab" role="tab" id="tab-com" aria-selected="false" aria-controls="mod-com" data-tab="com"><span class="num">02</span> Comercial</button>
+    <button type="button" class="tab" role="tab" id="tab-ret" aria-selected="false" aria-controls="mod-ret" data-tab="ret"><span class="num">03</span> Retenção &amp; operação</button>
+    <button type="button" class="tab" role="tab" id="tab-fin" aria-selected="false" aria-controls="mod-fin" data-tab="fin"><span class="num">04</span> Financeiro preventivo</button>
+  </nav>
+
+  <!-- ============ MÓDULO 1: EXECUTIVO ============ -->
+  <section class="module active" id="mod-exec" role="tabpanel" aria-labelledby="tab-exec">
+    <p class="module-lead"><strong>A pergunta que este módulo responde:</strong> como está a rede hoje — e qual unidade está puxando o resultado para cima ou para baixo? Receita, clientes e renovação comparados entre as unidades, sem abrir um relatório diferente para cada uma.</p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Receita recorrente (MRR)</h3><p class="p-sub">Evolução mensal da receita de planos — <span id="revScope">rede completa</span></p></div>
+          <div class="right mono" id="revTotal"></div>
+        </div>
+        <div id="revChart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Mix de planos</h3><p class="p-sub">Alunos ativos por tipo de plano</p></div>
+        </div>
+        <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap">
+          <div id="donutChart" style="flex:none"></div>
+          <div class="legend" id="donutLegend" style="flex:1; min-width:170px"></div>
+        </div>
+        <p style="font-size:12.5px; color:var(--ink2); margin:14px 0 0">Planos longos (anual + semestral) concentram a receita previsível. O painel acompanha essa proporção por unidade.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="panel-head">
+        <div><h3>Ranking das unidades</h3><p class="p-sub">Alunos ativos, receita, churn e renovação — ordenado por alunos ativos</p></div>
+        <div class="right">Empresa, unidades e números fictícios</div>
+      </div>
+      <div id="rankingTable"></div>
+    </div>
+
+    <div class="insight">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <p><b>Leitura da demonstração:</b> quando cada unidade pratica preços e descontos diferentes, só um ranking consolidado mostra se o desconto maior está convertendo em cliente que fica, ou só em margem menor.</p>
+    </div>
+  </section>
+
+  <!-- ============ MÓDULO 2: COMERCIAL ============ -->
+  <section class="module" id="mod-com" role="tabpanel" aria-labelledby="tab-com">
+    <p class="module-lead"><strong>A pergunta que este módulo responde:</strong> de onde vem cada matrícula — e onde o lead se perde? Em muitas redes, o funil fica espalhado entre redes sociais, mensageria e atendimento de cada unidade. Aqui, cada lead tem origem, tempo de resposta e desfecho registrados.</p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Funil de matrículas</h3><p class="p-sub" id="funnelSub">Últimos 30 dias · rede completa</p></div>
+        </div>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Leads por canal</h3><p class="p-sub">Volume e conversão em matrícula por origem</p></div>
+        </div>
+        <div class="chan" id="channels"></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-head"><div><h3>Tempo de 1ª resposta</h3><p class="p-sub">Mediana por canal de atendimento</p></div></div>
+        <div id="respTimes"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Campanhas recentes</h3><p class="p-sub">Matrículas atribuídas por ação</p></div></div>
+        <div id="campaigns"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Desconto médio</h3><p class="p-sub">Sobre o preço de tabela, por unidade</p></div></div>
+        <div id="discounts"></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <p><b>Leitura da demonstração:</b> cruzar alcance de campanha com matrículas atribuídas mostra quais conteúdos viram cliente, e não só curtida. O mesmo vale para qualquer canal de aquisição.</p>
+    </div>
+  </section>
+
+  <!-- ============ MÓDULO 3: RETENÇÃO & OPERAÇÃO ============ -->
+  <section class="module" id="mod-ret" role="tabpanel" aria-labelledby="tab-ret">
+    <p class="module-lead"><strong>A pergunta que este módulo responde:</strong> quem está prestes a cancelar — e quando a academia lota? Aluno que some da catraca cancela semanas depois. Este módulo transforma frequência em ação da recepção, antes do vencimento.</p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Mapa de calor — check-ins</h3><p class="p-sub">Frequência média por dia da semana e faixa de horário · <span id="heatScope">rede completa</span></p></div>
+        </div>
+        <div class="heat-wrap"><div class="heat" id="heatmap"></div></div>
+        <div class="heat-legend"><span>Baixa</span><span class="cell"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span><span>Horário de pico</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Alunos em risco de evasão</h3><p class="p-sub">Sem check-in há mais de 7 dias · exemplos ilustrativos</p></div>
+          <div class="right" id="riskCount"></div>
+        </div>
+        <div class="risk" id="riskList"></div>
+        <p style="font-size:12.5px; color:var(--ink2); margin:12px 0 0">A lista chega à recepção toda segunda-feira, com telefone e vencimento do plano — pronta para a abordagem de retorno.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="panel-head">
+        <div><h3>Ocupação das aulas coletivas</h3><p class="p-sub">Percentual médio de vagas preenchidas por modalidade · semana atual</p></div>
+      </div>
+      <div id="classesTable"></div>
+    </div>
+
+    <div class="insight">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <p><b>Leitura da demonstração:</b> com o mapa de calor por unidade, a gestão redistribui aulas, equipe e equipamentos para os horários que realmente lotam, e enxerga onde há capacidade ociosa.</p>
+    </div>
+  </section>
+
+  <!-- ============ MÓDULO 4: FINANCEIRO ============ -->
+  <section class="module" id="mod-fin" role="tabpanel" aria-labelledby="tab-fin">
+    <p class="module-lead"><strong>A pergunta que este módulo responde:</strong> quanto vai entrar nos próximos 30 dias — e o que está em risco? Receita prevista a partir dos vencimentos, inadimplência por unidade e o peso dos agregadores no caixa, antes do mês fechar.</p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Receita prevista × realizada</h3><p class="p-sub">Últimos 6 meses · <span id="finScope">rede completa</span> (R$ mil)</p></div>
+        </div>
+        <div id="finChart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Formas de recebimento</h3><p class="p-sub">Participação no faturamento do mês</p></div>
+        </div>
+        <div class="chan" id="payMethods"></div>
+        <p style="font-size:12.5px; color:var(--ink2); margin:14px 0 0">Receitas de agregadores e parceiros entram separadas: o painel mostra quanto cada unidade fatura por esse canal versus plano direto.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="panel-head">
+        <div><h3>Planos vencendo nos próximos 30 dias</h3><p class="p-sub">Fila de renovação para ação comercial · exemplos ilustrativos</p></div>
+        <div class="right" id="dueTotal"></div>
+      </div>
+      <div id="dueTable"></div>
+    </div>
+
+    <div class="insight">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <p><b>Leitura da demonstração:</b> renovação não se resolve no dia do vencimento. Com a fila de 30 dias e o histórico de frequência do aluno, a equipe prioriza quem tem maior chance de ficar — e a receita do mês seguinte deixa de ser surpresa.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-label="Próximos passos">
+    <div>
+      <h3>Quer um BI assim para a sua empresa?</h3>
+      <p>A G2 Tech adapta este modelo aos seus indicadores e conecta o painel às fontes que você já usa: sistema de gestão, financeiro, comercial e operação. Começamos com um piloto enxuto e expandimos depois da validação.</p>
+    </div>
+    <div class="steps"><a href="../../#contato" target="_top" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;font-size:14px;text-decoration:none">Falar com a G2 Tech</a>
+      <span class="step-chip"><span>1</span> Diagnóstico</span>
+      <span class="step-chip"><span>2</span> Conexão das fontes</span>
+      <span class="step-chip"><span>3</span> Piloto com seus dados</span>
+      <span class="step-chip"><span>4</span> Expansão para a rede</span>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span><strong>G2 Tech</strong> · BI, agentes de IA, integrações e automação para empresas</span>
+  <span>Demonstração de portfólio: empresa, unidades, pessoas e números são fictícios. Nenhum dado de cliente real é exibido nesta página.</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ DADOS FICTÍCIOS DA DEMONSTRAÇÃO ============ */
+  var UNITS = [
+    { id:"centro",      name:"Unidade Centro",    city:"Região central", alunos:1842, ticket:112, churn:3.4, renov:71, inad:5.8 },
+    { id:"norte",    name:"Unidade Norte",  city:"Zona norte", alunos:2105, ticket:108, churn:3.1, renov:74, inad:5.1 },
+    { id:"sul",  name:"Unidade Sul",  city:"Zona sul", alunos:1318, ticket:99,  churn:4.2, renov:66, inad:7.4 },
+    { id:"nova",    name:"Unidade Nova",           city:"Unidade recém-inaugurada", alunos:964,  ticket:118, churn:2.2, renov:79, inad:3.9 },
+    { id:"leste",   name:"Unidade Leste",   city:"Zona leste", alunos:1587, ticket:110, churn:3.6, renov:69, inad:6.2 },
+    { id:"premium",     name:"Unidade Premium",   city:"Bairro nobre", alunos:1204, ticket:124, churn:2.9, renov:73, inad:4.6 },
+    { id:"oeste",name:"Unidade Oeste",     city:"Zona oeste",   alunos:1730, ticket:96,  churn:4.5, renov:63, inad:8.1 },
+    { id:"interior",     name:"Unidade Interior",       city:"Cidade vizinha",   alunos:1109, ticket:94,  churn:4.8, renov:61, inad:8.6 }
+  ];
+
+  var MONTHS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  var REV_BASE = [880,908,951,942,994,1031,1013,1061,1118,1162,1203,1272]; /* R$ mil - rede; Dez = MRR atual do KPI */
+
+  var PLAN_MIX = [
+    { label:"Anual",     pct:42, color:"#2B63F2" },
+    { label:"Semestral", pct:24, color:"#0E9F78" },
+    { label:"Trimestral",pct:18, color:"#4994F0" },
+    { label:"Mensal",    pct:16, color:"#9A6B00" }
+  ];
+
+  var CHANNELS = [
+    { name:"Mensageria", leads:612, conv:31 },
+    { name:"Redes sociais", leads:548, conv:22 },
+    { name:"Agregador", leads:386, conv:44 },
+    { name:"Indicação", leads:294, conv:52 },
+    { name:"Passagem",  leads:171, conv:38 }
+  ];
+
+  var RISK = [
+    { name:"Cliente #1001", unit:"Unidade Norte", days:18, plan:"Anual · vence em 12 dias", level:"red" },
+    { name:"Cliente #1002", unit:"Unidade Centro",   days:11, plan:"Semestral · vence em 26 dias", level:"amber" },
+    { name:"Cliente #1003", unit:"Unidade Oeste",     days:23, plan:"Trimestral · vencido há 3 dias", level:"red" },
+    { name:"Cliente #1004",  unit:"Unidade Sul", days:9,  plan:"Mensal · vence em 8 dias", level:"amber" },
+    { name:"Cliente #1005",unit:"Unidade Nova",         days:14, plan:"Anual · vence em 41 dias", level:"amber" },
+    { name:"Cliente #1006",  unit:"Unidade Interior",      days:31, plan:"Semestral · vence em 5 dias", level:"red" }
+  ];
+
+  var CLASSES = [
+    { name:"Musculação livre", occ:88, peak:"18h–20h" },
+    { name:"Spinning",         occ:82, peak:"7h e 19h" },
+    { name:"Funcional",        occ:76, peak:"6h–8h" },
+    { name:"Pilates",          occ:71, peak:"8h e 18h" },
+    { name:"Dança / Ritmos",   occ:64, peak:"19h" },
+    { name:"Lutas",            occ:57, peak:"20h" }
+  ];
+
+  var DUE = [
+    { name:"Cliente #1007",  unit:"Unidade Centro",   plan:"Anual",     value:899, date:"em 3 dias", freq:"4×/sem", tag:"green", tagLabel:"Alta chance" },
+    { name:"Cliente #1008",   unit:"Unidade Norte", plan:"Semestral", value:599, date:"em 6 dias", freq:"3×/sem", tag:"green", tagLabel:"Alta chance" },
+    { name:"Cliente #1009", unit:"Unidade Oeste",     plan:"Anual",     value:749, date:"em 9 dias", freq:"1×/sem", tag:"amber", tagLabel:"Precisa de contato" },
+    { name:"Cliente #1010",    unit:"Unidade Nova",          plan:"Trimestral",value:349, date:"em 12 dias", freq:"2×/sem", tag:"amber", tagLabel:"Precisa de contato" },
+    { name:"Cliente #1011",  unit:"Unidade Premium",  plan:"Anual",     value:949, date:"em 18 dias", freq:"5×/sem", tag:"green", tagLabel:"Alta chance" },
+    { name:"Cliente #1012",  unit:"Unidade Interior",      plan:"Mensal",    value:119, date:"em 20 dias", freq:"0×/sem há 20 dias", tag:"red", tagLabel:"Risco de perda" }
+  ];
+
+  var PAY = [
+    { name:"Pix recorrente", pct:38 },
+    { name:"Cartão de crédito", pct:34 },
+    { name:"Agregadores", pct:17 },
+    { name:"Cartão de débito", pct:7 },
+    { name:"Boleto / dinheiro", pct:4 }
+  ];
+
+  /* heatmap: linhas Seg..Dom, colunas 5h..22h agrupadas de 1h em 12 faixas */
+  var HEAT_HOURS = ["5h","7h","9h","11h","13h","15h","16h","17h","18h","19h","20h","21h"];
+  var HEAT = [
+    [2,4,2,1,1,1,2,3,4,4,3,2],
+    [2,4,2,1,2,1,2,3,4,4,3,2],
+    [2,4,3,1,1,1,2,3,4,4,3,1],
+    [2,4,2,1,2,1,2,3,4,4,3,2],
+    [1,3,2,1,1,1,2,2,3,3,2,1],
+    [1,3,3,2,2,1,1,2,2,2,1,0],
+    [0,1,2,1,1,1,1,1,1,1,0,0]
+  ];
+  var HEAT_DAYS = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+
+  var state = { unit:"all", period:30 };
+
+  function $(id){ return document.getElementById(id); }
+  function fmtInt(n){ return Math.round(n).toLocaleString("pt-BR"); }
+  function fmtBRL(n){ return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}); }
+  function fmtPct(n, dec){ return n.toFixed(dec==null?1:dec).replace(".",",") + "%"; }
+
+  function selectedUnits(){
+    if(state.unit==="all") return UNITS;
+    return UNITS.filter(function(u){ return u.id===state.unit; });
+  }
+  function periodFactor(){
+    if(state.period===90) return 2.84;
+    if(state.period===365) return 11.1;
+    return 1;
+  }
+  function periodLabel(){
+    if(state.period===90) return "trimestre";
+    if(state.period===365) return "últimos 12 meses";
+    return "últimos 30 dias";
+  }
+
+  /* ============ FILTROS ============ */
+  function buildUnitChips(){
+    var box = $("unitFilters");
+    var all = [{id:"all", name:"Rede completa"}].concat(UNITS);
+    all.forEach(function(u){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = u.name;
+      b.setAttribute("data-unit", u.id);
+      b.setAttribute("aria-pressed", u.id===state.unit ? "true":"false");
+      b.addEventListener("click", function(){
+        state.unit = u.id;
+        box.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-unit")===u.id ? "true":"false"); });
+        renderAll();
+      });
+      box.appendChild(b);
+    });
+  }
+  $("periodSeg").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.period = parseInt(b.getAttribute("data-period"),10);
+      $("periodSeg").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+      renderAll();
+    });
+  });
+
+  /* ============ TABS ============ */
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected","false"); });
+      t.setAttribute("aria-selected","true");
+      document.querySelectorAll(".module").forEach(function(m){ m.classList.remove("active"); });
+      $("mod-"+t.getAttribute("data-tab")).classList.add("active");
+    });
+  });
+
+  /* ============ KPIs ============ */
+  function renderKPIs(){
+    var us = selectedUnits();
+    var alunos = us.reduce(function(s,u){ return s+u.alunos; },0);
+    var mrr = us.reduce(function(s,u){ return s+u.alunos*u.ticket; },0);
+    var ticket = alunos ? mrr/alunos : 0;
+    var wAvg = function(key){ return us.reduce(function(s,u){ return s+u[key]*u.alunos; },0)/alunos; };
+    var churn = wAvg("churn"), renov = wAvg("renov"), inad = wAvg("inad");
+    var pf = periodFactor();
+    var novas = Math.round(alunos*0.074*pf);
+    var scopeName = state.unit==="all" ? "rede completa" : us[0].name;
+
+    var kpis = [
+      { label:"Alunos ativos", value:fmtInt(alunos), sub:"em "+scopeName, delta:'<span class="delta up">▲ 2,4%</span>' },
+      { label:"Receita mensal (MRR)", value:fmtBRL(mrr), sub:"planos recorrentes", delta:'<span class="delta up">▲ 3,1%</span>' },
+      { label:"Ticket médio", value:fmtBRL(ticket), sub:"por aluno / mês", delta:'<span class="delta up">▲ 0,8%</span>' },
+      { label:"Novas matrículas", value:fmtInt(novas), sub:"no período selecionado", delta:'<span class="delta up">▲ 6,2%</span>' },
+      { label:"Churn mensal", value:fmtPct(churn), sub:"cancelamentos / base", delta:'<span class="delta warn">▲ 0,3 p.p.</span>' },
+      { label:"Renovação", value:fmtPct(renov,0), sub:"planos renovados no vencimento", delta:'<span class="delta up">▲ 1,9 p.p.</span>' },
+      { label:"Inadimplência", value:fmtPct(inad), sub:"receita em aberto", delta:'<span class="delta warn">▲ 0,4 p.p.</span>' }
+    ];
+    /* mostra 6: combina renovação dentro do strip principal */
+    var show = [kpis[0],kpis[1],kpis[2],kpis[3],kpis[4],kpis[5]];
+    $("kpiStrip").innerHTML = show.map(function(k){
+      return '<div class="kpi"><div class="k-label">'+k.label+'</div><div class="k-value">'+k.value+'</div><div class="k-sub">'+k.sub+' '+k.delta+'</div></div>';
+    }).join("");
+    $("filterNote").textContent = "Mostrando: " + scopeName + " · " + periodLabel();
+  }
+
+  /* ============ GRÁFICO DE RECEITA (SVG) ============ */
+  function renderRevChart(){
+    var us = selectedUnits();
+    var alunos = us.reduce(function(s,u){ return s+u.alunos; },0);
+    var totalAlunos = UNITS.reduce(function(s,u){ return s+u.alunos; },0);
+    var ratio = alunos/totalAlunos;
+    var data = REV_BASE.map(function(v){ return v*ratio; });
+    var W=640,H=230,PL=8,PR=8,PT=14,PB=26;
+    var max = Math.max.apply(null,data)*1.12, min = Math.min.apply(null,data)*0.88;
+    function X(i){ return PL + i*(W-PL-PR)/(data.length-1); }
+    function Y(v){ return PT + (max-v)/(max-min)*(H-PT-PB); }
+    var pts = data.map(function(v,i){ return X(i).toFixed(1)+","+Y(v).toFixed(1); }).join(" ");
+    var area = PL+","+(H-PB)+" "+pts+" "+(W-PR)+","+(H-PB);
+    var grid = "";
+    for(var g=0; g<4; g++){
+      var gy = PT + g*(H-PT-PB)/3;
+      var gv = max - g*(max-min)/3;
+      grid += '<line class="gridline" x1="'+PL+'" y1="'+gy+'" x2="'+(W-PR)+'" y2="'+gy+'"/><text class="axis" x="'+PL+'" y="'+(gy-4)+'">R$ '+fmtInt(gv)+' mil</text>';
+    }
+    var labels = MONTHS.map(function(m,i){ return '<text class="axis" x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+m+'</text>'; }).join("");
+    var last = data[data.length-1];
+    var dot = '<circle cx="'+X(11)+'" cy="'+Y(last)+'" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>';
+    $("revChart").innerHTML =
+      '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Gráfico de evolução da receita mensal">'
+      + grid
+      + '<polygon points="'+area+'" fill="var(--accent)" opacity="0.12"/>'
+      + '<polyline points="'+pts+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
+      + dot + labels + '</svg>';
+    $("revScope").textContent = state.unit==="all" ? "rede completa" : selectedUnits()[0].name;
+    $("revTotal").textContent = "Dez: R$ " + fmtInt(last) + " mil";
+  }
+
+  /* ============ DONUT ============ */
+  function renderDonut(){
+    var size=168, r=64, c=2*Math.PI*r, off=0, segs="";
+    PLAN_MIX.forEach(function(p){
+      var len = c*p.pct/100;
+      segs += '<circle cx="84" cy="84" r="'+r+'" fill="none" stroke="'+p.color+'" stroke-width="22" stroke-dasharray="'+(len-3)+' '+c+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 84 84)"/>';
+      off += len;
+    });
+    $("donutChart").innerHTML = '<svg width="'+size+'" height="'+size+'" viewBox="0 0 168 168" role="img" aria-label="Distribuição de alunos por tipo de plano">'+segs
+      + '<text x="84" y="80" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">66%</text>'
+      + '<text x="84" y="99" text-anchor="middle" font-size="10.5" fill="var(--ink3)">planos longos</text></svg>';
+    $("donutLegend").innerHTML = PLAN_MIX.map(function(p){
+      return '<div><i style="background:'+p.color+'"></i>'+p.label+'<b>'+p.pct+'%</b></div>';
+    }).join("") + '<div style="border-top:1px solid var(--line); padding-top:10px"><span>Receita previsível vem dos planos anual e semestral — é ela que sustenta o MRR.</span></div>';
+  }
+
+  /* ============ RANKING ============ */
+  function renderRanking(){
+    var sorted = UNITS.slice().sort(function(a,b){ return b.alunos-a.alunos; });
+    var maxA = sorted[0].alunos;
+    var rows = sorted.map(function(u){
+      var hl = state.unit!=="all" && state.unit===u.id ? ' style="background:var(--accent-soft)"' : "";
+      var churnTag = u.churn<=3.2 ? '<span class="tag green">'+fmtPct(u.churn)+'</span>' : (u.churn<=4.2 ? '<span class="tag amber">'+fmtPct(u.churn)+'</span>' : '<span class="tag red">'+fmtPct(u.churn)+'</span>');
+      return '<tr'+hl+'><td><b>'+u.name+'</b><br><span style="color:var(--ink3); font-size:12px">'+u.city+'</span></td>'
+        + '<td><div class="barcell"><div class="bar-track"><div class="bar" style="width:'+Math.round(u.alunos/maxA*100)+'%"></div></div><b class="mono">'+fmtInt(u.alunos)+'</b></div></td>'
+        + '<td class="num mono hide-m">'+fmtBRL(u.alunos*u.ticket)+'</td>'
+        + '<td class="num mono hide-m">'+fmtBRL(u.ticket)+'</td>'
+        + '<td class="num">'+churnTag+'</td>'
+        + '<td class="num mono">'+fmtPct(u.renov,0)+'</td>'
+        + '<td class="num mono hide-m">'+fmtPct(u.inad)+'</td></tr>';
+    }).join("");
+    $("rankingTable").innerHTML = '<table class="tbl"><thead><tr><th>Unidade</th><th style="min-width:150px">Alunos ativos</th><th class="num hide-m">Receita/mês</th><th class="num hide-m">Ticket</th><th class="num">Churn</th><th class="num">Renovação</th><th class="num hide-m">Inadimplência</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+
+  /* ============ COMERCIAL ============ */
+  function renderFunnel(){
+    var pf = periodFactor();
+    var ratio = state.unit==="all" ? 1 : 0.16;
+    var steps = [
+      { label:"Leads recebidos", v:2011, color:"#93A5C4" },
+      { label:"Contato realizado", v:1649, color:"#4994F0" },
+      { label:"Visita / aula experimental", v:884, color:"#0E9F78" },
+      { label:"Matrículas", v:642, color:"#2B63F2" }
+    ];
+    var max = steps[0].v*pf*ratio;
+    $("funnel").innerHTML = steps.map(function(s,i){
+      var v = Math.round(s.v*pf*ratio);
+      var w = Math.max(26, v/max*100);
+      var conv = i===0 ? "base do período" : Math.round(s.v/steps[i-1].v*100)+"% da etapa anterior";
+      var total = i===steps.length-1 ? ' · <b>'+Math.round(steps[3].v/steps[0].v*100)+'% de conversão total</b>' : "";
+      return '<div class="f-step"><div class="f-bar" style="width:'+w+'%; background:'+s.color+'">'+fmtInt(v)+'</div><div class="f-meta"><b>'+s.label+'</b><br>'+conv+total+'</div></div>';
+    }).join("");
+    $("funnelSub").textContent = (state.period===30?"Últimos 30 dias":(state.period===90?"Trimestre":"Últimos 12 meses")) + " · " + (state.unit==="all"?"rede completa":selectedUnits()[0].name);
+  }
+
+  function renderChannels(){
+    var pf = periodFactor();
+    var ratio = state.unit==="all" ? 1 : 0.16;
+    var max = Math.max.apply(null, CHANNELS.map(function(c){ return c.leads; }));
+    $("channels").innerHTML = CHANNELS.map(function(c){
+      var leads = Math.round(c.leads*pf*ratio);
+      return '<div class="chan-row"><span class="c-name">'+c.name+'</span>'
+        + '<div class="bar-track"><div class="bar" style="width:'+Math.round(c.leads/max*100)+'%"></div></div>'
+        + '<span class="c-val"><b>'+fmtInt(leads)+'</b> · '+c.conv+'%</span></div>';
+    }).join("") + '<p style="font-size:12.5px; color:var(--ink2); margin:2px 0 0">Indicação converte mais que o dobro das redes sociais neste exemplo. O painel mostra isso por unidade, para direcionar o investimento de mídia.</p>';
+  }
+
+  function renderComSide(){
+    var resp = [
+      { ch:"Mensageria da unidade", t:"12 min", tag:"green", l:"Dentro da meta" },
+      { ch:"Redes sociais (Direct)", t:"47 min", tag:"amber", l:"Meta: 15 min" },
+      { ch:"Agregador / parceiro", t:"automático", tag:"blue", l:"Check-in direto" }
+    ];
+    $("respTimes").innerHTML = resp.map(function(r){
+      return '<div style="display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)"><div><b style="font-size:13.5px">'+r.ch+'</b><br><span style="font-size:12px; color:var(--ink2)">'+r.l+'</span></div><div style="text-align:right"><span class="mono" style="font-weight:600">'+r.t+'</span><br><span class="tag '+r.tag+'">resposta</span></div></div>';
+    }).join("");
+    var camp = [
+      { n:"Campanha de fim de ano — plano anual", v:"312 matrículas", note:"Preço varia conforme a unidade" },
+      { n:"Inauguração de nova unidade", v:"486 matrículas", note:"Primeiros 45 dias da unidade" },
+      { n:"Indique um amigo", v:"128 matrículas", note:"Canal de maior conversão" }
+    ];
+    $("campaigns").innerHTML = camp.map(function(c){
+      return '<div style="padding:9px 0; border-bottom:1px solid var(--line)"><b style="font-size:13.5px">'+c.n+'</b><br><span class="mono" style="font-weight:600; font-size:13px">'+c.v+'</span> <span style="font-size:12px; color:var(--ink2)">· '+c.note+'</span></div>';
+    }).join("");
+    var disc = [
+      { u:"Unidade Oeste", d:14.2 }, { u:"Unidade Interior", d:13.1 }, { u:"Unidade Sul", d:11.4 },
+      { u:"Unidade Norte", d:8.3 }, { u:"Unidade Premium", d:5.6 }
+    ];
+    var maxD = 14.2;
+    $("discounts").innerHTML = disc.map(function(x){
+      return '<div class="chan-row" style="grid-template-columns:110px 1fr 52px"><span class="c-name" style="font-size:12.5px">'+x.u+'</span><div class="bar-track"><div class="bar" style="width:'+Math.round(x.d/maxD*100)+'%; background:var(--amber)"></div></div><span class="c-val"><b>'+fmtPct(x.d)+'</b></span></div>';
+    }).join("") + '<p style="font-size:12.5px; color:var(--ink2); margin:4px 0 0">Neste exemplo, a unidade que mais desconta pratica quase 3× o desconto da que menos desconta. Vale padronizar a política?</p>';
+  }
+
+  /* ============ RETENÇÃO ============ */
+  function renderHeat(){
+    var html = '<div></div>' + HEAT_HOURS.map(function(h){ return '<div class="h-head">'+h+'</div>'; }).join("");
+    HEAT.forEach(function(row,di){
+      html += '<div class="h-day">'+HEAT_DAYS[di]+'</div>' + row.map(function(v){
+        return '<div class="cell'+(v>0?' l'+v:'')+'" title="'+HEAT_DAYS[di]+' — nível '+v+'"></div>';
+      }).join("");
+    });
+    $("heatmap").innerHTML = html;
+    $("heatScope").textContent = state.unit==="all" ? "rede completa" : selectedUnits()[0].name;
+  }
+
+  function renderRisk(){
+    var list = state.unit==="all" ? RISK : RISK.filter(function(r){
+      return selectedUnits().some(function(u){ return u.name===r.unit; });
+    });
+    if(!list.length) list = RISK.slice(0,2);
+    $("riskList").innerHTML = list.map(function(r){
+      var initials = r.name.replace(/[^0-9]/g,"").slice(-2);
+      var tagCls = r.level==="red" ? "red" : "amber";
+      var tagTxt = r.level==="red" ? "Procurar hoje" : "Procurar esta semana";
+      return '<div class="risk-item"><div class="avatar">'+initials+'</div><div class="r-main"><b>'+r.name+'</b> · <span style="color:var(--ink2); font-size:12.5px">'+r.unit+'</span><p>'+r.plan+'</p></div><div class="r-days"><b class="mono">'+r.days+'d</b><span>sem treinar</span><br><span class="tag '+tagCls+'" style="margin-top:4px">'+tagTxt+'</span></div></div>';
+    }).join("");
+    var total = state.unit==="all" ? 386 : Math.round(386*0.14);
+    $("riskCount").textContent = fmtInt(total) + " alunos na rede em risco";
+  }
+
+  function renderClasses(){
+    var rows = CLASSES.map(function(c){
+      var tag = c.occ>=80 ? '<span class="tag red">Avaliar nova turma</span>' : (c.occ>=70 ? '<span class="tag amber">Quase cheia</span>' : '<span class="tag green">Com vagas</span>');
+      return '<tr><td><b>'+c.name+'</b></td><td><div class="barcell"><div class="bar-track"><div class="bar" style="width:'+c.occ+'%"></div></div><b class="mono">'+c.occ+'%</b></div></td><td class="hide-m">'+c.peak+'</td><td>'+tag+'</td></tr>';
+    }).join("");
+    $("classesTable").innerHTML = '<table class="tbl"><thead><tr><th>Modalidade</th><th style="min-width:150px">Ocupação média</th><th class="hide-m">Horários de pico</th><th>Sinal</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+
+  /* ============ FINANCEIRO ============ */
+  function renderFinChart(){
+    var us = selectedUnits();
+    var alunos = us.reduce(function(s,u){ return s+u.alunos; },0);
+    var totalAlunos = UNITS.reduce(function(s,u){ return s+u.alunos; },0);
+    var ratio = alunos/totalAlunos;
+    var prev = [1180,1215,1240,1203,1255,1272].map(function(v){ return Math.round(v*ratio); });
+    var real = [1128,1175,1194,1132,1217,1227].map(function(v){ return Math.round(v*ratio); });
+    var labels = ["Jul","Ago","Set","Out","Nov","Dez"];
+    var W=640,H=220,BW=30,GAP=64,X0=44,PB=24,PT=16;
+    var max = Math.max.apply(null,prev)*1.15;
+    function bh(v){ return (v/max)*(H-PT-PB); }
+    var svg = "";
+    for(var g=0; g<3; g++){
+      var gy = PT + g*(H-PT-PB)/2;
+      svg += '<line class="gridline" x1="'+X0+'" y1="'+gy+'" x2="'+(W-10)+'" y2="'+gy+'"/>';
+    }
+    prev.forEach(function(v,i){
+      var x = X0 + 26 + i*GAP*1.42;
+      var y1 = H-PB-bh(v), y2 = H-PB-bh(real[i]);
+      svg += '<rect x="'+x+'" y="'+y1+'" width="'+BW+'" height="'+bh(v)+'" rx="4" fill="var(--ink3)" opacity="0.45"/>';
+      svg += '<rect x="'+(x+BW+5)+'" y="'+y2+'" width="'+BW+'" height="'+bh(real[i])+'" rx="4" fill="var(--teal)"/>';
+      svg += '<text class="axis" x="'+(x+BW)+'" y="'+(H-6)+'" text-anchor="middle">'+labels[i]+'</text>';
+    });
+    svg += '<rect x="'+X0+'" y="0" width="10" height="10" rx="2" fill="var(--ink3)" opacity="0.45"/><text class="axis" x="'+(X0+15)+'" y="9">Previsto</text>';
+    svg += '<rect x="'+(X0+90)+'" y="0" width="10" height="10" rx="2" fill="var(--teal)"/><text class="axis" x="'+(X0+105)+'" y="9">Realizado</text>';
+    $("finChart").innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Gráfico de receita prevista versus realizada">'+svg+'</svg>'
+      + '<p style="font-size:12.5px; color:var(--ink2); margin:8px 0 0">Realizado médio de <b style="color:var(--ink)">96,0%</b> do previsto. A diferença concentra-se em inadimplência e cancelamentos sem renovação — os dois alertas dos módulos 3 e 4.</p>';
+    $("finScope").textContent = state.unit==="all" ? "rede completa" : selectedUnits()[0].name;
+  }
+
+  function renderPay(){
+    var max = 38;
+    $("payMethods").innerHTML = PAY.map(function(p){
+      return '<div class="chan-row"><span class="c-name">'+p.name+'</span><div class="bar-track"><div class="bar" style="width:'+Math.round(p.pct/max*100)+'%; background:var(--blue)"></div></div><span class="c-val"><b>'+p.pct+'%</b></span></div>';
+    }).join("");
+  }
+
+  function renderDue(){
+    var list = state.unit==="all" ? DUE : DUE.filter(function(d){
+      return selectedUnits().some(function(u){ return u.name===d.unit; });
+    });
+    if(!list.length) list = DUE.slice(0,2);
+    var total = list.reduce(function(s,d){ return s+d.value; },0);
+    var rows = list.map(function(d){
+      return '<tr><td><b>'+d.name+'</b></td><td class="hide-m">'+d.unit+'</td><td class="hide-m">'+d.plan+'</td><td class="num mono">'+fmtBRL(d.value)+'</td><td class="mono">'+d.date+'</td><td class="hide-m">'+d.freq+'</td><td><span class="tag '+d.tag+'">'+d.tagLabel+'</span></td></tr>';
+    }).join("");
+    $("dueTable").innerHTML = '<table class="tbl"><thead><tr><th>Aluno</th><th class="hide-m">Unidade</th><th class="hide-m">Plano</th><th class="num">Valor</th><th>Vencimento</th><th class="hide-m">Frequência</th><th>Prioridade</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    var full = state.unit==="all" ? 1272070*0.09 : 1272070*0.09*0.15;
+    $("dueTotal").innerHTML = 'Receita em renovação no mês: <b class="mono" style="color:var(--ink)">'+fmtBRL(full)+'</b> <span style="color:var(--ink3)">(amostra acima: '+fmtBRL(total)+')</span>';
+  }
+
+  function renderAll(){
+    renderKPIs();
+    renderRevChart();
+    renderDonut();
+    renderRanking();
+    renderFunnel();
+    renderChannels();
+    renderComSide();
+    renderHeat();
+    renderRisk();
+    renderClasses();
+    renderFinChart();
+    renderPay();
+    renderDue();
+  }
+
+  buildUnitChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
