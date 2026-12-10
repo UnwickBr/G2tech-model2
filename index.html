@@ -79,13 +79,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stat span{font-size:12px;color:#C3CCE0;line-height:1.4}
 
 /* robô mudando de cor: só as luzes e a aura mudam; o metal cinza não é afetado */
-.robot,.h-head{animation:glow 7s ease-in-out infinite alternate}
-.h-head{animation-delay:-3.5s}
-@keyframes glow{
-  0%{filter:hue-rotate(0deg) saturate(1.1) drop-shadow(0 0 30px rgba(43,99,242,.45))}
-  100%{filter:hue-rotate(-42deg) saturate(1.8) brightness(1.08) drop-shadow(0 0 40px rgba(34,211,238,.45))}
-}
-.hero::after{content:"";position:absolute;left:50%;top:6%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(34,211,238,.18),transparent);pointer-events:none;opacity:0;animation:glowbg 7s ease-in-out infinite alternate}
+.robot img,.h-head img{display:block;width:100%;height:auto}
+.robot .alt,.h-head .alt{position:absolute;left:0;top:0;opacity:0;animation:swap 7s ease-in-out infinite alternate;will-change:opacity}
+.h-head .alt{animation-delay:-3.5s}
+@keyframes swap{to{opacity:1}}
+.hero::after{content:"";position:absolute;left:50%;top:6%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(34,211,238,.18),transparent);pointer-events:none;opacity:0;will-change:opacity;animation:glowbg 7s ease-in-out infinite alternate}
 @keyframes glowbg{to{opacity:1}}
 
 /* MARQUEE */
@@ -483,6 +481,7 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
   .pr h3{font-size:32px}
   .pr-d{font-size:16px}
 }
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -513,8 +512,9 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
 <main id="topo">
 <div id="v-home">
 <section class="hero" aria-label="Início">
+  <canvas class="net" id="net" aria-hidden="true"></canvas>
   <h1 class="hero-title t-front" id="tFront">Inteligência artificial para<span class="sr"> automatizar, atender, analisar, escalar e criar</span></h1>
-  <img class="robot" id="robot" src="assets/robot-hero.jpg" alt="" aria-hidden="true">
+  <div class="robot" id="robot" aria-hidden="true"><img src="assets/robot-hero.jpg" alt=""><img class="alt" src="assets/robot-hero-cyan.jpg" alt=""></div>
   <p class="hero-title t-back" id="tBack" aria-hidden="true">automatizar.</p>
 
   <div class="h-meta glass hx">
@@ -522,7 +522,7 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
     <p>Sua equipe perde horas com tarefas repetitivas, cliente esperando resposta e decisão tomada no escuro? A G2 Tech automatiza processos, atendimento e relatórios usando os sistemas que você já tem.</p>
   </div>
 
-  <img class="h-head" src="assets/robot-head.jpg" alt="" aria-hidden="true">
+  <div class="h-head" aria-hidden="true"><img src="assets/robot-head.jpg" alt=""><img class="alt" src="assets/robot-head-cyan.jpg" alt=""></div>
 
   <div class="h-left hx">
     <div class="trust"><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem trocar seus sistemas</span><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Protótipo antes de expandir</span><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Sem tecnicês</span></div>
@@ -868,6 +868,33 @@ addEventListener('scroll',updSticky,{passive:true});
  document.getElementById('dx').onclick=()=>dlg.close();
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  dlg.addEventListener('close',()=>{fr.removeAttribute('srcdoc');fr.src='about:blank';if(lenis)lenis.start()});}
+
+/* rede de pontos que segue o mouse no topo */
+{const cv=document.getElementById('net'),host=cv.parentElement,cx=cv.getContext&&cv.getContext('2d');
+ if(cx){const C='rgba(111,160,255,',A=.95,dpr=Math.min(devicePixelRatio||1,2);let P=[],W=0,H=0,mx=-1e4,my=-1e4,vis=true;
+  function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.min(fine?95:45,Math.round(W*H/(fine?12500:16000)));P=[];
+    for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,bx:0,by:0,r:Math.random()*1.2+1})}
+  function frame(){cx.clearRect(0,0,W,H);
+    for(const p of P){
+      if(!reduce){const dx=mx-p.x,dy=my-p.y,dd=Math.hypot(dx,dy);
+        if(dd<220&&dd>.5){const f=dd<46?-(1-dd/46)*.5:(1-dd/220)*.08;p.bx+=dx/dd*f;p.by+=dy/dd*f}
+        p.bx*=.93;p.by*=.93;p.x+=p.vx+p.bx;p.y+=p.vy+p.by;
+        if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}else if(p.x>W){p.x=W;p.vx=-Math.abs(p.vx)}
+        if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}else if(p.y>H){p.y=H;p.vy=-Math.abs(p.vy)}}}
+    cx.lineWidth=1;
+    for(let i=0;i<P.length;i++){const p=P[i];
+      for(let j=i+1;j<P.length;j++){const q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;if(dd<14400){cx.strokeStyle=C+((1-Math.sqrt(dd)/120)*.42*A)+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+      const md=Math.hypot(p.x-mx,p.y-my);
+      if(md<190){cx.strokeStyle=C+((1-md/190)*.85*A)+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke()}
+      cx.fillStyle=C+(md<190?A:A*.7)+')';cx.beginPath();cx.arc(p.x,p.y,md<190?p.r+.8:p.r,0,6.283);cx.fill()}}
+  size();frame();
+  if(!reduce){
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
+    host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+    host.addEventListener('pointerleave',()=>{mx=my=-1e4});
+    (function loop(){if(vis&&!document.hidden&&!(typeof pfOpen!=='undefined'&&pfOpen))frame();requestAnimationFrame(loop)})()}
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();frame()},200)})}}
 
 route();
 
