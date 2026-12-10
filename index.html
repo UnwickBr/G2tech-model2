@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero::before{content:"";position:absolute;left:50%;top:6%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(43,99,242,.16),transparent);pointer-events:none}
 .hero-title{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;pointer-events:none;line-height:.86}
 .t-front{top:clamp(150px,12vw,175px);z-index:20;font-size:clamp(46px,7.4vw,108px);font-weight:500;font-stretch:84%;letter-spacing:-.05em;color:var(--white);text-shadow:0 0 50px rgba(0,0,0,.8)}
-.t-back{top:clamp(440px,33vw,480px);z-index:2;font-size:clamp(54px,10vw,150px);font-weight:300;font-stretch:65%;letter-spacing:-.04em;color:#2C3E70}
+.t-back{top:clamp(440px,33vw,480px);z-index:15;font-size:clamp(54px,10vw,150px);font-weight:300;font-stretch:65%;letter-spacing:-.04em;color:var(--white);text-shadow:0 2px 30px rgba(0,0,0,.85),0 0 60px rgba(0,0,0,.6)}
 .robot{position:absolute;top:64px;left:50%;width:clamp(380px,35vw,500px);margin-left:calc(clamp(380px,35vw,500px)/-2);z-index:10;mix-blend-mode:lighten;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 62%,transparent 92%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 62%,transparent 92%),linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
@@ -277,7 +277,7 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(111,16
   .hero::before{top:60px;width:520px;height:520px}
   .t-front{font-size:clamp(44px,13.2vw,64px);letter-spacing:-.045em}
   .robot{width:112%;max-width:440px;margin:-34px auto -150px;position:relative}
-  .t-back{position:relative;z-index:12;font-size:clamp(46px,14.4vw,70px);color:#3A5294;text-align:left}
+  .t-back{position:relative;z-index:15;font-size:clamp(46px,14.4vw,70px);color:var(--white);text-align:left}
   .h-meta{margin-top:18px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .h-meta .who{display:none}
   .h-meta p{font-size:16px;line-height:1.6;color:#B9C4DB}
