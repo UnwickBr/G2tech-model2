@@ -852,13 +852,15 @@ addEventListener('scroll',updSticky,{passive:true});
  function render(f){grid.textContent='';const L=DATA.filter(p=>f==='all'||p.type===f);L.forEach((p,i)=>{
    const r=el('article','pr'+(i%2?' flip':'')),tx=el('div','pr-tx'),pa=el('div','pr-a');r.style.animationDelay=(i*70)+'ms';
    let im;
-   if(p.demo){im=el('button','pr-img');im.type='button';im.onclick=()=>openDemo(p);im.setAttribute('aria-label','Abrir a demonstração '+p.title)}
+   if(p.demo&&p.demo.src){im=el('a','pr-img');im.href=p.demo.src;im.target='_blank';im.rel='noopener';im.setAttribute('aria-label','Abrir a demonstração '+p.title+' em uma nova aba')}
+   else if(p.demo){im=el('button','pr-img');im.type='button';im.onclick=()=>openDemo(p);im.setAttribute('aria-label','Abrir a demonstração '+p.title)}
    else if(p.url){im=el('a','pr-img');im.href=p.url;im.target='_blank';im.rel='noopener';im.setAttribute('aria-label','Abrir o site '+p.title)}
    else{im=el('div','pr-img');im.setAttribute('aria-hidden','true')}
    if(p.img){const g=el('img');g.src=p.img;g.alt='';g.loading='lazy';im.appendChild(g)}else{const ph=el('div','phone');ph.innerHTML=PHONE;im.appendChild(ph)}
    const meta=el('p','pr-meta',(p.platforms||[]).join(', '));if(p.ex)meta.appendChild(el('span','ex','Exemplo'));
    tx.appendChild(meta);tx.appendChild(el('h3','',p.title));tx.appendChild(el('p','pr-d',p.desc));
-   if(p.demo){const o=el('button','','Abrir demonstração');o.type='button';o.onclick=()=>openDemo(p);pa.appendChild(o)}
+   if(p.demo&&p.demo.src){const o=el('a','','Abrir demonstração');o.href=p.demo.src;o.target='_blank';o.rel='noopener';pa.appendChild(o)}
+   else if(p.demo){const o=el('button','','Abrir demonstração');o.type='button';o.onclick=()=>openDemo(p);pa.appendChild(o)}
    (p.links||[]).forEach(l=>{const a=el('a','',l.label);a.href=l.url;if(/^https?:/.test(l.url)){a.target='_blank';a.rel='noopener'}pa.appendChild(a)});
    if(pa.children.length)tx.appendChild(pa);r.appendChild(im);r.appendChild(tx);grid.appendChild(r)})}
  [['all','Todos']].concat(Object.keys(LBL).map(k=>[k,LBL[k]])).forEach(([k,l])=>{const n=DATA.filter(p=>k==='all'||p.type===k).length;if(!n)return;
